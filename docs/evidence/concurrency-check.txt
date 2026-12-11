@@ -1,0 +1,31 @@
+# Concurrency check
+
+- Command: ./scripts/concurrency-check.sh
+- Date: 2026-12-11T22:21:52+01:00
+- Git commit: 8973f02 (8973f02cc8bfa433012741c82a6c3d3ee8a59773)
+- Environment: Arch Linux host, kernel 7.3.8-arch1-1; Docker 29.10.1, Docker Compose 5.8.1
+- Stack: app (PHP 8.3.37, Symfony v7.4.26, PHP_CLI_SERVER_WORKERS=8), db (postgres (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1))
+- ANSI color sequences were removed for readability; no other edits.
+
+## Raw output
+
+```text
+Target: http://localhost:8080/api/tickets
+Idempotency-Key: concurrency-1797024099130722513
+Parallel requests: 50
+
+HTTP status counts:
+     49 200
+      1 202
+
+Distinct ticket ids returned:
+d434dc8a-4631-43a6-83d4-df69150e6e13
+
+Distinct ticket id count: 1
+
+Ticket rows in the database for this key: 1
+```
+
+The script generates a fresh Idempotency-Key per run, so the key in the output
+is specific to this run. The expected result is one database row and one distinct
+ticket id; the mix of 200 and 202 shows the first insert and the replayed requests.
