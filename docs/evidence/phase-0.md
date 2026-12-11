@@ -1,7 +1,7 @@
 # Phase 0 verification
 
-- Date: 2026-12-11T21:51:39+01:00
-- Git commit: 05eebc7 (05eebc73286ef6909c5b31717ad25542229736c4)
+- Date: 2026-12-11T21:53:11+01:00
+- Git commit: 3a93959 (3a93959e410406edbcee16125396acd08a41e735)
 - Host: Arch Linux, kernel 7.3.8-arch1-1, PHP 8.5.13, Composer 2.11.4
 - Docker 29.10.1, Docker Compose 5.8.1
 - Containers: PHP 8.3.37, Symfony v7.4.26, postgres (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)
@@ -49,7 +49,7 @@ Configuration: /home/achraf_rejouan/Downloads/Projects/symfony/phpunit.dist.xml
 
 .                                                                   1 / 1 (100%)
 
-Time: 00:00.038, Memory: 20.00 MB
+Time: 00:00.039, Memory: 20.00 MB
 
 OK (1 test, 1 assertion)
 ```
@@ -60,9 +60,9 @@ Exit code: 0
 ```text
 $ docker compose ps
 NAME               IMAGE            COMMAND                  SERVICE   CREATED         STATUS                   PORTS
-symfony-app-1      symfony-app      "docker-php-entrypoi…"   app       2 minutes ago   Up 2 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
-symfony-db-1       postgres:16      "docker-entrypoint.s…"   db        3 minutes ago   Up 3 minutes (healthy)   5432/tcp
-symfony-worker-1   symfony-worker   "docker-php-entrypoi…"   worker    2 minutes ago   Up 2 minutes             8080/tcp
+symfony-app-1      symfony-app      "docker-php-entrypoi…"   app       4 minutes ago   Up 4 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+symfony-db-1       postgres:16      "docker-entrypoint.s…"   db        5 minutes ago   Up 5 minutes (healthy)   5432/tcp
+symfony-worker-1   symfony-worker   "docker-php-entrypoi…"   worker    4 minutes ago   Up 4 minutes             8080/tcp
 ```
 
 ```text
