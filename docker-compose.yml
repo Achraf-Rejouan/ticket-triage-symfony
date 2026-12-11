@@ -24,6 +24,10 @@ services:
       DATABASE_URL: postgresql://app:app@db:5432/app?serverVersion=16&charset=utf8
       DEFAULT_URI: http://localhost:8080
       MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+      API_KEY: ${API_KEY:-local-dev-key}
+      # The built-in server is single-process by default; workers are needed
+      # for the concurrency check to produce real parallel requests.
+      PHP_CLI_SERVER_WORKERS: "8"
     depends_on:
       db:
         condition: service_healthy
@@ -46,6 +50,7 @@ services:
       DATABASE_URL: postgresql://app:app@db:5432/app?serverVersion=16&charset=utf8
       DEFAULT_URI: http://localhost:8080
       MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+      API_KEY: ${API_KEY:-local-dev-key}
     depends_on:
       app:
         condition: service_healthy
