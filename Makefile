@@ -9,11 +9,11 @@ help:
 	@echo "make logs         Follow the stack logs"
 	@echo "make lint         PHP-CS-Fixer in dry-run mode (composer lint)"
 	@echo "make analyse      PHPStan (composer analyse)"
-	@echo "make test         PHPUnit (composer test)"
+	@echo "make test         PHPUnit against the real PostgreSQL test database"
 	@echo "make console      Open a bin/console prompt inside the app container"
 	@echo "make migrate      Run Doctrine migrations inside the app container"
+	@echo "make concurrency  Fire 50 parallel requests with one Idempotency-Key"
 	@echo "make eval         Not available yet (PRD Phase 4)"
-	@echo "make concurrency  Not available yet (PRD Phase 3)"
 	@echo "make load         Not available yet (PRD Phase 5)"
 
 up:
@@ -31,8 +31,10 @@ lint:
 analyse:
 	composer analyse
 
+# The database is not published on a host port, so the suite runs in the
+# container. The test bootstrap creates and migrates the app_test database.
 test:
-	composer test
+	$(COMPOSE) run --rm app composer test
 
 console:
 	$(CONSOLE)
@@ -45,8 +47,7 @@ eval:
 	@exit 1
 
 concurrency:
-	@echo "make concurrency is not available yet: scripts/concurrency-check.sh arrives in PRD Phase 3."
-	@exit 1
+	./scripts/concurrency-check.sh
 
 load:
 	@echo "make load is not available yet: scripts/load.js arrives in PRD Phase 5."
