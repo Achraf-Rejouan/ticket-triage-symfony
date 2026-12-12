@@ -7,6 +7,8 @@ implemented. Nothing in this file is built.
 - A read-only web dashboard for support leads (PRD excludes frontends).
 - A dead-letter inspection UI; for now failed messages are inspected with
   `messenger:failed:show` or SQL.
+- Re-classify `FALLBACK` tickets with the LLM when the provider recovers. The PRD only requires
+  the fallback; a scheduled re-classification job is extra scope.
 - Provider failover between two LLM vendors (the PRD has one OpenAI-compatible adapter and a
   rules fallback).
 - Prometheus metrics endpoint (the PRD asks for structured logs, not a metrics stack).
