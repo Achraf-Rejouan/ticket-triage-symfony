@@ -53,6 +53,17 @@ services:
         arguments:
             $apiKey: '%env(API_KEY)%'
 
+    App\Infrastructure\Evaluation\GitRevision:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+
+    App\Command\EvaluateCommand:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+            $llmBaseUrl: '%env(LLM_BASE_URL)%'
+            $llmModel: '%env(LLM_MODEL)%'
+            $environment: '%kernel.environment%'
+
 when@test:
     services:
         # Tests script the provider; they never call the network.

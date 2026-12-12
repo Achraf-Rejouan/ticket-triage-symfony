@@ -67,6 +67,7 @@ final class FakeLlmClient implements LlmClient
 
         return match ($behaviour) {
             FakeLlmBehaviour::Valid => $this->valid(),
+            FakeLlmBehaviour::FencedValid => $this->fencedValid(),
             FakeLlmBehaviour::InvalidJson => $this->invalidJson(),
             FakeLlmBehaviour::OutOfSchema => $this->outOfSchema(),
             FakeLlmBehaviour::Timeout => throw new TransientLlmError('The LLM request timed out (simulated).'),
@@ -79,6 +80,17 @@ final class FakeLlmClient implements LlmClient
     {
         return new RawLlmOutput(
             '{"category":"technical_issue","priority":"high","language":"en","summary":"Scripted fake classification."}',
+            'fake',
+            'fake-model',
+            12,
+            8,
+        );
+    }
+
+    private function fencedValid(): RawLlmOutput
+    {
+        return new RawLlmOutput(
+            "```json\n{\"category\":\"technical_issue\",\"priority\":\"high\",\"language\":\"en\",\"summary\":\"Scripted fenced classification.\"}\n```",
             'fake',
             'fake-model',
             12,
