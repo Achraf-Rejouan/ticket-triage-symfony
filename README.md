@@ -5,10 +5,11 @@ an LLM that is treated as an unreliable dependency: output is validated, retried
 a rules-based fallback when it fails. Classification is asynchronous, idempotent and measured
 against a labelled evaluation set.
 
-**Status: Phase 2.** The intake API and the asynchronous classification pipeline exist. A ticket
-is classified by an OpenAI-compatible LLM, its output is validated, a bad answer is re-prompted
-once, transient errors are retried by Messenger, and the rules classifier takes over when the LLM
-cannot deliver. Tickets reach `CLASSIFIED` or `FALLBACK`. See `docs/PRD.md` §11 for the plan.
+**Status: Phase 3.** The intake API, the asynchronous classification pipeline and the PRD §8
+failure-mode suite exist. A ticket is classified by an OpenAI-compatible LLM, its output is
+validated, a bad answer is re-prompted once, transient errors are retried by Messenger, and the
+rules classifier takes over when the LLM cannot deliver. A killed worker is recovered by transport
+redelivery. Tickets reach `CLASSIFIED`, `FALLBACK` or `FAILED`. See `docs/PRD.md` §11 for the plan.
 
 ## What exists today
 
@@ -33,12 +34,18 @@ cannot deliver. Tickets reach `CLASSIFIED` or `FALLBACK`. See `docs/PRD.md` §11
 - Provider, model, attempts, latency and token counts stored on every classification.
 - A `failed` Messenger transport, and a listener that moves a ticket to `FAILED` when a message
   will not be retried.
-- PHPUnit tests against the real PostgreSQL database and the real Messenger transport (51 tests):
-  lifecycle, authentication, idempotency, validation, health, and the classification flows.
+- Transport redelivery after 60 seconds: a worker killed after receiving a message leaves the row
+  in `messenger_messages`, and the next worker picks it up.
+- Failure-mode tests against the real database and transport: total LLM outage, a worker killed
+  with `SIGKILL` mid-processing, hostile ticket text, and an unreachable database returning `503`.
+- PHPUnit tests against the real PostgreSQL database and the real Messenger transport (56 tests):
+  lifecycle, authentication, idempotency, validation, health, classification flows and the §8
+  failure modes. The mapping is in `docs/evidence/failure-mode-coverage.md`.
 - `scripts/concurrency-check.sh` fires 50 parallel requests with one key and reports the row
   count and the distinct ticket ids returned.
-- GitHub Actions workflow running lint, static analysis and tests against PostgreSQL 16. **It has
-  not been executed on GitHub yet.**
+- GitHub Actions workflow running lint, static analysis and tests against PostgreSQL 16, with the
+  Messenger and LLM environment variables the test kernel needs. **It has not been executed on
+  GitHub yet.**
 
 ## Quick start
 
@@ -144,16 +151,19 @@ Tests use the real PostgreSQL service, not a mock or SQLite. The database is der
 tests also use the real Doctrine Messenger transport and a real `Worker`; only the external LLM is
 replaced by `FakeLlmClient`, which is what makes the retry timings deterministic.
 
-At the Phase 2 commit the suite reported:
+At the Phase 3 commit the suite reported:
 
 ```text
-OK (51 tests, 226 assertions)
+OK (56 tests, 311 assertions)
 ```
 
 The worker-level tests cover: valid output, one re-prompt, rules fallback after two invalid
-answers, a transient error recovered by the transport, exhausted retries falling back, and the
-`FAILED` transition. The raw output, date, commit and environment are in
-`docs/evidence/phase-2.md`.
+answers, a transient error recovered by the transport, exhausted retries falling back, a total
+outage across several tickets, a worker killed with `SIGKILL` and recovered by redelivery, hostile
+input, and the `FAILED` transition. `DatabaseUnavailableTest` boots the real kernel against a
+closed port and checks `503`, then restores the database and checks `200`. The raw output, date,
+commit and environment are in `docs/evidence/phase-3.md`; the row-by-row §8 mapping is in
+`docs/evidence/failure-mode-coverage.md`.
 
 The concurrency check was run against the stack with 8 PHP built-in server workers:
 
@@ -170,10 +180,14 @@ The raw output, date, commit and environment are in `docs/evidence/concurrency-c
 
 ## Known limits
 
-- **No real-provider numbers exist yet.** All Phase 2 behaviour is exercised with
+- **No real-provider numbers exist yet.** All classification behaviour is exercised with
   `FakeLlmClient`, whose output is deterministic and is never reported as model performance. There
   is no accuracy, latency or token measurement against a hosted provider or Ollama. The evaluation
   command in Phase 4 will produce those numbers, from `RulesClassifier` and a real provider only.
+- **Redelivery has a 60-second window.** A worker killed mid-processing is recovered after at most
+  about a minute, not instantly. A handler that legitimately ran longer than 60 seconds could be
+  delivered twice; the current LLM timeout is 10 seconds, so that cannot happen with the shipped
+  configuration.
 - **The rules baseline is keyword matching.** It recognises French, English and Arabic keywords
   and picks the first matching category in a fixed order. It is a fallback and a baseline, not a
   trained classifier.

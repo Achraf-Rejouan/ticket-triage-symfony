@@ -3,7 +3,7 @@
 This document describes the system as it exists. Anything planned is explicitly marked as
 planned and points to the PRD phase that will build it.
 
-## Current state (Phase 2)
+## Current state (Phase 3)
 
 ```mermaid
 flowchart LR
@@ -114,7 +114,9 @@ The `ticket_id` primary key is also the one-classification-per-ticket guarantee.
 
 ## Planned work
 
-- Phase 3: failure-mode and hostile-input test coverage, CI green.
+- Phase 3 completed: the §8 failure-mode tests, including a killed worker, a total LLM outage,
+  hostile input and an unreachable database. CI is configured for the whole suite but has not run
+  on GitHub yet.
 - Phase 4: evaluation dataset and `bin/console app:eval`.
 - Phase 5: k6 load test, OpenAPI, final documentation.
 
@@ -131,3 +133,6 @@ The `ticket_id` primary key is also the one-classification-per-ticket guarantee.
   concurrency check exercises real concurrent inserts.
 - The async transport sets `check_delayed_interval: 1000` so PostgreSQL checks delayed retry
   messages every second instead of every 60 seconds.
+- The async transport sets `redeliver_timeout: 60` so a message delivered to a worker that dies is
+  offered again within a minute. The `when@test` block overrides it to 2 seconds for the
+  killed-worker test.

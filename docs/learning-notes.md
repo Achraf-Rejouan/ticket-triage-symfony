@@ -92,3 +92,46 @@ explain the code.
   acknowledged without calling the model again. The status check is the cheap guard; the unique
   primary key on `classifications.ticket_id` is the database-level guarantee behind it.
 
+## Phase 3
+
+- **A killed worker is invisible to Messenger.** `SIGKILL` gives the process no chance to dispatch
+  `WorkerMessageFailedEvent`, so the retry listener never runs. The Doctrine transport only knows
+  that `messenger_messages.delivered_at` is set. Its `redeliver_timeout` decides when that row is
+  offered again: 3600 seconds by default. Production now uses 60 seconds, and `when@test` overrides
+  it to 2 seconds. The test does not simulate the transport; it kills a real `messenger:consume`
+  process and lets the next real worker pick the row up.
+- **`proc_open` and `SIGKILL`.** The test starts the worker as a child process with `proc_open`,
+  waits until the message row has `delivered_at`, and calls `proc_terminate($process, 9)`. Signal 9
+  is uncatchable, which is what makes the test represent a crash rather than a graceful stop.
+- **A test-only delay inside the fake.** The child worker needs to stay in the handler long enough
+  to be killed. `FakeLlmClient` reads `FAKE_LLM_DELAY_MS` and sleeps before answering. Only the
+  child's environment gets that variable, so the in-process worker used afterwards answers
+  immediately. This is test-double behaviour, not a change to the real adapter.
+- **Why the redelivery test waits three seconds.** The test transport's `redeliver_timeout` is two
+  seconds. Waiting longer than that makes the row selectable again; the second worker then delivers
+  it, and the handler's `PENDING` guard plus the primary key on `classifications.ticket_id` keep the
+  result to one row.
+- **Total outage is a scheduling problem, not just a failure.** Three tickets each need four
+  deliveries, but their retry delays overlap: while ticket A waits one second, the worker can fail
+  ticket B and C. The test still consumes 12 deliveries, but wall-clock time is closer to the
+  longest retry schedule than to 3 × 7 seconds. The assertions are about the final state: every
+  ticket `FALLBACK`, every classification `rules`, and an empty `messenger_messages` table.
+- **Hostile text needs two proofs.** `PromptBuilder` JSON-escapes `<` and `>`, so a body containing
+  `</ticket><ticket>` becomes `\u003C/ticket\u003E...` and cannot close the data block. That is a
+  prompt-shape proof. Separately, `OutputValidator` builds a `ClassificationResult` from the four
+  known fields only, so an out-of-schema answer or an extra injected field never reaches the
+  database. The integration test uses a hostile body and checks the stored result, but the fake
+  model ignores the body; the unit test is what proves the delimiters.
+- **A real database failure, not a mocked one.** `DatabaseUnavailableTest` boots a separate kernel
+  with `DATABASE_URL` pointing at `127.0.0.1:1`. The `/health` controller performs its normal
+  `SELECT 1`, gets a real connection refusal, and returns `503`. The test then restores the original
+  URL, boots another kernel, and checks `200`. No DBAL connection is mocked; only the address is
+  temporarily wrong.
+- **Environment precedence matters for that test.** Symfony's `%env(resolve:DATABASE_URL)%` is read
+  at runtime, so a fresh kernel sees the changed value. The test writes `$_ENV`, `$_SERVER` and
+  `putenv` to cover the places Dotenv and PHP populate, and restores all of them in `finally`.
+- **CI is more than `composer test`.** The workflow now provides `MESSENGER_TRANSPORT_DSN` and the
+  `LLM_*` variables, and creates `.env` from `.env.example`, because the repository does not commit
+  `.env`. The subprocess worker inherits the same environment and therefore the same test database.
+  The workflow has not run on GitHub yet, so this is configured, not proven.
+
