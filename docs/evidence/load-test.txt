@@ -1,0 +1,190 @@
+API load test
+==================================================
+Date (UTC): 2026-12-12T22:05:10Z
+Run id: load-20261212T220510Z
+Host: Linux 7.3.8-arch1-1 x86_64
+CPU: AMD Ryzen 5 5500U with Radeon Graphics, 6 cores / 12 threads
+Memory: 22 GiB total
+Docker: 29.10.1
+Compose: 5.8.1
+Git commit: f10ac18d02a2cd8486477a063e6ae473e4d583d5
+Command: docker run --rm -i --network symfony_default -e BASE_URL=http://app:8080 -e RATE=10 -e DURATION=30s -e RUN_ID=load-20261212T220510Z grafana/k6 run - < scripts/load.js
+LLM_BASE_URL is empty for this run: every ticket takes the permanent-error path to RulesClassifier.
+Container worker LLM_BASE_URL='' LLM_MODEL='qwen2.5:7b' LLM_TIMEOUT='10'
+
+Clearing local tickets, classifications and Messenger queues before the run.
+
+Raw k6 output
+--------------------------------------------------
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 1m0s max duration (incl. graceful stop):
+              * constant_posts: 10.00 iterations/s for 30s (maxVUs: 20-100, gracefulStop: 30s)
+
+
+running (0m01.0s), 000/020 VUs, 10 complete and 0 interrupted iterations
+constant_posts   [   3% ] 000/020 VUs  01.0s/30s  10.00 iters/s
+
+running (0m02.0s), 000/020 VUs, 20 complete and 0 interrupted iterations
+constant_posts   [   7% ] 000/020 VUs  02.0s/30s  10.00 iters/s
+
+running (0m03.0s), 000/020 VUs, 30 complete and 0 interrupted iterations
+constant_posts   [  10% ] 000/020 VUs  03.0s/30s  10.00 iters/s
+
+running (0m04.0s), 000/020 VUs, 40 complete and 0 interrupted iterations
+constant_posts   [  13% ] 000/020 VUs  04.0s/30s  10.00 iters/s
+
+running (0m05.0s), 000/020 VUs, 50 complete and 0 interrupted iterations
+constant_posts   [  17% ] 000/020 VUs  05.0s/30s  10.00 iters/s
+
+running (0m06.0s), 000/020 VUs, 60 complete and 0 interrupted iterations
+constant_posts   [  20% ] 000/020 VUs  06.0s/30s  10.00 iters/s
+
+running (0m07.0s), 000/020 VUs, 70 complete and 0 interrupted iterations
+constant_posts   [  23% ] 000/020 VUs  07.0s/30s  10.00 iters/s
+
+running (0m08.0s), 000/020 VUs, 80 complete and 0 interrupted iterations
+constant_posts   [  27% ] 000/020 VUs  08.0s/30s  10.00 iters/s
+
+running (0m09.0s), 000/020 VUs, 90 complete and 0 interrupted iterations
+constant_posts   [  30% ] 000/020 VUs  09.0s/30s  10.00 iters/s
+
+running (0m10.0s), 000/020 VUs, 100 complete and 0 interrupted iterations
+constant_posts   [  33% ] 000/020 VUs  10.0s/30s  10.00 iters/s
+
+running (0m11.0s), 000/020 VUs, 110 complete and 0 interrupted iterations
+constant_posts   [  37% ] 000/020 VUs  11.0s/30s  10.00 iters/s
+
+running (0m12.0s), 000/020 VUs, 120 complete and 0 interrupted iterations
+constant_posts   [  40% ] 000/020 VUs  12.0s/30s  10.00 iters/s
+
+running (0m13.0s), 000/020 VUs, 130 complete and 0 interrupted iterations
+constant_posts   [  43% ] 000/020 VUs  13.0s/30s  10.00 iters/s
+
+running (0m14.0s), 000/020 VUs, 140 complete and 0 interrupted iterations
+constant_posts   [  47% ] 000/020 VUs  14.0s/30s  10.00 iters/s
+
+running (0m15.0s), 000/020 VUs, 150 complete and 0 interrupted iterations
+constant_posts   [  50% ] 000/020 VUs  15.0s/30s  10.00 iters/s
+
+running (0m16.0s), 000/020 VUs, 160 complete and 0 interrupted iterations
+constant_posts   [  53% ] 000/020 VUs  16.0s/30s  10.00 iters/s
+
+running (0m17.0s), 000/020 VUs, 170 complete and 0 interrupted iterations
+constant_posts   [  57% ] 000/020 VUs  17.0s/30s  10.00 iters/s
+
+running (0m18.0s), 000/020 VUs, 180 complete and 0 interrupted iterations
+constant_posts   [  60% ] 000/020 VUs  18.0s/30s  10.00 iters/s
+
+running (0m19.0s), 000/020 VUs, 190 complete and 0 interrupted iterations
+constant_posts   [  63% ] 000/020 VUs  19.0s/30s  10.00 iters/s
+
+running (0m20.0s), 000/020 VUs, 200 complete and 0 interrupted iterations
+constant_posts   [  67% ] 000/020 VUs  20.0s/30s  10.00 iters/s
+
+running (0m21.0s), 000/020 VUs, 210 complete and 0 interrupted iterations
+constant_posts   [  70% ] 000/020 VUs  21.0s/30s  10.00 iters/s
+
+running (0m22.0s), 000/020 VUs, 220 complete and 0 interrupted iterations
+constant_posts   [  73% ] 000/020 VUs  22.0s/30s  10.00 iters/s
+
+running (0m23.0s), 000/020 VUs, 230 complete and 0 interrupted iterations
+constant_posts   [  77% ] 000/020 VUs  23.0s/30s  10.00 iters/s
+
+running (0m24.0s), 000/020 VUs, 240 complete and 0 interrupted iterations
+constant_posts   [  80% ] 000/020 VUs  24.0s/30s  10.00 iters/s
+
+running (0m25.0s), 000/020 VUs, 250 complete and 0 interrupted iterations
+constant_posts   [  83% ] 000/020 VUs  25.0s/30s  10.00 iters/s
+
+running (0m26.0s), 000/020 VUs, 260 complete and 0 interrupted iterations
+constant_posts   [  87% ] 000/020 VUs  26.0s/30s  10.00 iters/s
+
+running (0m27.0s), 000/020 VUs, 270 complete and 0 interrupted iterations
+constant_posts   [  90% ] 000/020 VUs  27.0s/30s  10.00 iters/s
+
+running (0m28.0s), 000/020 VUs, 280 complete and 0 interrupted iterations
+constant_posts   [  93% ] 000/020 VUs  28.0s/30s  10.00 iters/s
+
+running (0m29.0s), 000/020 VUs, 290 complete and 0 interrupted iterations
+constant_posts   [  97% ] 000/020 VUs  29.0s/30s  10.00 iters/s
+
+running (0m30.0s), 000/020 VUs, 300 complete and 0 interrupted iterations
+constant_posts   [ 100% ] 000/020 VUs  30.0s/30s  10.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 602     20.042371/s
+    checks_succeeded...: 100.00% 602 out of 602
+    checks_failed......: 0.00%   0 out of 602
+
+    ✓ POST /api/tickets returns 202
+    ✓ response contains an id
+
+    HTTP
+    http_req_duration..............: avg=35.61ms min=33.94ms med=35.15ms p(50)=35.15ms p(90)=36.57ms p(95)=38.88ms p(99)=44.7ms  max=53.3ms 
+      { expected_response:true }...: avg=35.61ms min=33.94ms med=35.15ms p(50)=35.15ms p(90)=36.57ms p(95)=38.88ms p(99)=44.7ms  max=53.3ms 
+    http_req_failed................: 0.00%  0 out of 301
+    http_reqs......................: 301    10.021185/s
+
+    EXECUTION
+    iteration_duration.............: avg=36.5ms  min=34.79ms med=36.04ms p(50)=36.04ms p(90)=37.48ms p(95)=39.77ms p(99)=45.78ms max=54.25ms
+    iterations.....................: 301    10.021185/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 20     min=20       max=20
+
+    NETWORK
+    data_received..................: 101 kB 3.4 kB/s
+    data_sent......................: 101 kB 3.4 kB/s
+
+
+
+
+running (0m30.0s), 000/020 VUs, 301 complete and 0 interrupted iterations
+constant_posts ✓ [ 100% ] 000/020 VUs  30s  10.00 iters/s
+k6 exit status: 0
+
+Queue drain measured after k6 exited
+--------------------------------------------------
+Post-load drain (k6 exit to pending=0 and async=0): 0.8s
+Total measured window (first k6 start to drained): 33.4s
+Pending: 0
+Messenger async rows: 0
+
+Final database counts
+--------------------------------------------------
+  status  | tickets 
+----------+---------
+ FALLBACK |     301
+(1 row)
+
+ method | classifications 
+--------+-----------------
+ rules  |             301
+(1 row)
+
+ total_tickets 
+---------------
+           301
+(1 row)
+
