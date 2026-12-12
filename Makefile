@@ -2,7 +2,7 @@ COMPOSE ?= docker compose
 CONSOLE = $(COMPOSE) exec app php bin/console
 EVAL_PROVIDER ?= rules
 
-.PHONY: help up down logs lint analyse test console migrate eval concurrency load
+.PHONY: help up down logs lint analyse test console migrate eval concurrency load e2e
 
 help:
 	@echo "make up           Build and start app, worker and db (docker compose up -d --build)"
@@ -15,7 +15,8 @@ help:
 	@echo "make migrate      Run Doctrine migrations inside the app container"
 	@echo "make concurrency  Fire 50 parallel requests with one Idempotency-Key"
 	@echo "make eval         Evaluate the rules baseline (EVAL_PROVIDER=llm for the real provider)"
-	@echo "make load         Not available yet (PRD Phase 5)"
+	@echo "make load         Run the k6 load test against the running stack"
+	@echo "make e2e          Run the 120-ticket end-to-end check with the real model"
 
 up:
 	$(COMPOSE) up -d --build
@@ -54,6 +55,16 @@ eval:
 concurrency:
 	./scripts/concurrency-check.sh
 
+# k6 joins the Compose network so it can reach `app` without publishing a
+# port. The measured run used an empty LLM_BASE_URL: every ticket takes the
+# permanent-error path to the rules fallback.
 load:
-	@echo "make load is not available yet: scripts/load.js arrives in PRD Phase 5."
-	@exit 1
+	docker run --rm -i --network symfony_default \
+		-e BASE_URL=http://app:8080 \
+		-e RATE=$${RATE:-10} \
+		-e DURATION=$${DURATION:-30s} \
+		-e RUN_ID=$${RUN_ID:-load-$$(date -u +%Y%m%dT%H%M%SZ)} \
+		grafana/k6 run - < scripts/load.js
+
+e2e:
+	./scripts/e2e-real-llm.sh
