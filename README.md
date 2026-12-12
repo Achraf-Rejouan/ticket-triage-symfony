@@ -239,7 +239,8 @@ are in the reports under `docs/evidence/`.
 The LLM was `qwen2.5:7b` (7.6B parameters, `Q4_K_M`), served by Ollama on the host CPU with a
 10-second request timeout. Both full runs made the same predictions, which is expected at
 temperature 0; latency varied slightly (p50 7394.7 vs 7397.8 ms, p95 9709.7 vs 9719.5 ms over
-120 tickets). Each run took about 907 seconds.
+120 tickets). Per-ticket outputs were not stored, so the reports show identical aggregate counts,
+not row-by-row equality. Each run took about 907 seconds.
 
 Four of the 120 LLM requests per run ended without an answer, all with 0 invalid outputs and four
 provider errors, so the failures are transport errors at the 10-second boundary rather than schema

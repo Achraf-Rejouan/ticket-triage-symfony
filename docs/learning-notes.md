@@ -155,5 +155,7 @@ explain the code.
   whole answer; text before it still fails validation. Ollama returned bare JSON in both full runs,
   so the fence-strip count was 0, but production now tolerates the common local-model habit.
 - **Two identical runs are a result, not a bug.** Temperature is 0 and the prompt is fixed, so the
-  model made the same 120 predictions twice. The only variance was latency (p50 7394.7 vs
-  7397.8 ms). The four timeouts also repeated: 10 seconds is close to the model's p95.
+  two runs produced the same accuracy, per-class tables and confusion matrix. The only variance
+  was latency (p50 7394.7 vs 7397.8 ms). The four timeouts also repeated: 10 seconds is close to
+  the model's p95. Per-ticket outputs were not stored, so this is identical aggregation, not proof
+  that every row was identical.

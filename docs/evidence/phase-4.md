@@ -178,9 +178,10 @@ The wrapper wall clock was 15m07.909s. Full report: `docs/evidence/eval-llm-run-
 | Prompt tokens | 44382 | 44382 | 0 |
 | Completion tokens | 3880 | 3880 | 0 |
 
-The predictions did not vary because temperature is 0 and the prompt is fixed. The four failed
-tickets also repeated; the run details show 0 invalid outputs and 4 provider errors. All 120
-latency values are in the reports' p50/p95 calculation; the raw per-ticket values are not printed.
+The aggregate scores did not vary: temperature is 0 and the prompt is fixed. Per-ticket outputs
+were not stored, so the reports prove identical counts, not row-by-row equality. Four failures
+also repeated; the run details show 0 invalid outputs and 4 provider errors. All 120 latency
+values are in the reports' p50/p95 calculation; the raw per-ticket values are not printed.
 
 ## Provider-side confirmation of the four failures
 
