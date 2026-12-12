@@ -1,0 +1,600 @@
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.900552 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.350324 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.371499 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.896502 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.882484 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.288847 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.4102 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.652716 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.159871 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.513708 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.224227 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.144568 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.310212 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.963402 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.614689 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.80057 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.027685 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.326911 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.838756 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.813356 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.494335 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.243352 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.451041 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.36279 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.050845 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.639614 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.445051 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.332691 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 11.015491 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.851659 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.157385 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.482424 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.137248 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.058857 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.06594 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.24223 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.093032 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.998915 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.744902 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.520693 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.136452 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.485535 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.949069 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.132356 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.38911 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.27193 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.118224 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 11.491426 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.044634 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.265831 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.677884 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.359989 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.167258 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.498831 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.978702 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.359377 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.881189 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 11.128213 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.665498 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.653632 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.89376 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.260659 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.851038 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.965863 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.415978 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.27878 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.185978 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.737823 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.691547 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.98099 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.646151 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.769747 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.920221 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.749089 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.488076 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 12.160904 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.530017 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.635586 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.746518 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.411696 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.345882 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.826635 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.623609 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.369457 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.85452 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.946023 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.829296 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.16049 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.31578 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.657155 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.431364 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.481161 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.294887 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.847811 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.193606 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.786698 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.413629 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.765492 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.015198 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.860836 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.115875 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.736239 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.736539 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.275821 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 11.403762 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.983307 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.492886 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.148981 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.376144 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.550345 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.385708 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.797557 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.939065 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 8.82327 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 9.860272 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.833681 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 11.720681 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 6.943331 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 7.511394 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
+worker-1  | [info] Received message App\Application\Message\ClassifyTicket
+worker-1  | [info] Request: "POST http://host.docker.internal:11434/v1/chat/completions"
+worker-1  | [info] Response: "200 http://host.docker.internal:11434/v1/chat/completions" 10.862635 seconds
+worker-1  | [info] Message App\Application\Message\ClassifyTicket handled by App\Application\Message\ClassifyTicketHandler::__invoke
+worker-1  | [info] App\Application\Message\ClassifyTicket was handled successfully (acknowledging to transport).
