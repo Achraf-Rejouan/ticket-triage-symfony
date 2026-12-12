@@ -54,6 +54,15 @@ final class FakeLlmClient implements LlmClient
         ++$this->calls;
         $this->lastValidationError = $validationError;
 
+        // The killed-worker test starts a real messenger:consume subprocess and
+        // needs time to kill it while the handler is running. Only that
+        // subprocess sets this variable; the in-process workers do not.
+        $delayMs = (int) (getenv('FAKE_LLM_DELAY_MS') ?: 0);
+
+        if ($delayMs > 0) {
+            usleep($delayMs * 1000);
+        }
+
         $behaviour = array_shift($this->script) ?? FakeLlmBehaviour::Valid;
 
         return match ($behaviour) {

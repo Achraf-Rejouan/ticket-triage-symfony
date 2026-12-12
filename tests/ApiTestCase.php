@@ -106,6 +106,19 @@ abstract class ApiTestCase extends WebTestCase
         );
     }
 
+    protected function countDeliveredMessages(string $queue = 'default'): int
+    {
+        return (int) $this->connection()->fetchOne(
+            'SELECT COUNT(*) FROM messenger_messages WHERE queue_name = :queue AND delivered_at IS NOT NULL',
+            ['queue' => $queue],
+        );
+    }
+
+    protected function countClassifications(): int
+    {
+        return (int) $this->connection()->fetchOne('SELECT COUNT(*) FROM classifications');
+    }
+
     private function connection(): Connection
     {
         $registry = static::getContainer()->get('doctrine');
