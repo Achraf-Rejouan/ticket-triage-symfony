@@ -55,3 +55,30 @@ classify(TicketContent $content, ?string $validationError = null): RawLlmOutput
   (`ClassificationPipeline`) and does not leak into HTTP code.
 - Token counts are optional and stored as `null` when the provider omits them; the pipeline never
   invents a number.
+
+## Addendum: code fences and `response_format` (Phase 4)
+
+### Context
+
+The local provider (`qwen2.5:7b` through Ollama) is asked in the prompt not to use Markdown. The
+OpenAI-compatible protocol exposes a `response_format: {"type":"json_object"}` option, but a
+provider may ignore it or may still return a fenced answer. Phase 4 measures the real model, so the
+evaluation and the production pipeline must agree on what counts as valid JSON.
+
+### Decision
+
+- `OutputValidator` strips one surrounding Markdown code fence before JSON decoding. A fenced but
+  otherwise valid object is valid output. Text before or after the fence is not removed.
+- `OpenAiCompatibleLlmClient` sends `response_format: {"type":"json_object"}` with every request.
+  The response is still validated, so an endpoint that ignores the option is not trusted.
+- The evaluation counts every response that needed stripping and every response that stayed
+  invalid after the fence was removed.
+
+### Consequences
+
+- A cosmetic fence no longer forces a fallback to the rules classifier.
+- The evaluation can report fence frequency separately from invalid-output frequency; they are
+  different failures.
+- `response_format` is part of the wire protocol, so a provider that rejects the field with a 400
+  would be a permanent error. Ollama 0.40.21 accepted it in the Step 0 probe; the evaluation report
+  states which provider and model were used.

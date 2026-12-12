@@ -35,6 +35,29 @@ final class OutputValidatorTest extends TestCase
     }
 
     #[Test]
+    public function acceptsOneSurroundingMarkdownFence(): void
+    {
+        $result = $this->validator->validate(
+            "```json\n{\"category\":\"billing\",\"priority\":\"urgent\",\"language\":\"en\",\"summary\":\"Double charge.\"}\n```",
+        );
+
+        self::assertSame(Category::Billing, $result->category);
+        self::assertSame(Priority::Urgent, $result->priority);
+        self::assertSame(Language::English, $result->language);
+    }
+
+    #[Test]
+    public function rejectsProseAroundAFence(): void
+    {
+        $this->expectException(InvalidLlmOutput::class);
+        $this->expectExceptionMessage('not valid JSON');
+
+        $this->validator->validate(
+            "Here is the classification:\n```json\n{\"category\":\"billing\",\"priority\":\"urgent\",\"language\":\"en\",\"summary\":\"Double charge.\"}\n```",
+        );
+    }
+
+    #[Test]
     public function rejectsInvalidJson(): void
     {
         $this->expectException(InvalidLlmOutput::class);

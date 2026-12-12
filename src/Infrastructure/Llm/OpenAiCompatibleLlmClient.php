@@ -59,6 +59,9 @@ final readonly class OpenAiCompatibleLlmClient implements LlmClient
                         ['role' => 'user', 'content' => $prompt->user],
                     ],
                     'temperature' => 0,
+                    // Ask the provider for a JSON object. The validator remains
+                    // the authority; a provider that ignores this still works.
+                    'response_format' => ['type' => 'json_object'],
                 ],
                 'timeout' => $this->timeoutSeconds,
             ]);

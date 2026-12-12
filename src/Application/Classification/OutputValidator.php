@@ -22,8 +22,12 @@ final readonly class OutputValidator
      */
     public function validate(string $content): ClassificationResult
     {
+        // A surrounding Markdown fence is presentation, not content. Removal is
+        // idempotent, so callers that already stripped it can still call this.
+        $fence = JsonCodeFence::strip($content);
+
         try {
-            $decoded = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+            $decoded = json_decode($fence->json, false, 512, JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
             throw new InvalidLlmOutput('The response is not valid JSON.');
         }
