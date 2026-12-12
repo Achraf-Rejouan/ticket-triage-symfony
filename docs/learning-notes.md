@@ -159,3 +159,39 @@ explain the code.
   was latency (p50 7394.7 vs 7397.8 ms). The four timeouts also repeated: 10 seconds is close to
   the model's p95. Per-ticket outputs were not stored, so this is identical aggregation, not proof
   that every row was identical.
+
+## Phase 5: measuring the API, not the model
+
+- **An arrival-rate executor is not "many users".** k6's `constant-arrival-rate` starts a fixed
+  number of iterations per second regardless of how long each one takes. The run asked for 10/s
+  for 30 s and reported 301 iterations: the first one starts at t=0, then ten per second. VUs are
+  a consequence, not the input.
+- **k6 can live on the Compose network.** `docker run --network symfony_default` resolves `app` by
+  service name, so the test needs no published port and no host networking. The image is pulled
+  once; the script is streamed on stdin (`k6 run - < scripts/load.js`).
+- **HTTP latency is not classification latency.** `POST /api/tickets` commits a row and dispatches
+  a Messenger message; the model runs later in another container. That is why the load test
+  reports both request percentiles and a separate queue-drain time polled from PostgreSQL.
+- **An empty `LLM_BASE_URL` is a feature, not a broken test.** The adapter raises a permanent
+  error, the pipeline goes straight to rules, and every ticket becomes `FALLBACK`. The load test
+  therefore measures the API and the fallback path, and says so; it does not claim model
+  throughput.
+- **A drain condition needs both tables.** Checking only `tickets.status = 'PENDING'` can be true
+  while a message still sits in `messenger_messages`, and checking only the queue can be empty
+  after a handler has loaded a ticket but before it flushes. The scripts wait for both: no
+  `PENDING` ticket and no `async` row.
+- **The end-to-end run is a correctness check, not a benchmark.** It posts the 120 real dataset
+  rows through the public API with 120 distinct idempotency keys at 0.2 s intervals, then waits for
+  the worker. The useful output is the final state (120 `CLASSIFIED`, 0 retries, 0 lost), not the
+  1038.9 s wall clock, which is one CPU running a 7B model.
+- **Changing one variable makes a clean comparison.** The 10 s and 30 s runs used the same model,
+  prompt, rules and dataset; only `LLM_TIMEOUT` changed. The 30 s run removed the four timeouts,
+  but its p95 was 10822.7 ms, so a longer timeout buys answers at the cost of waiting longer for
+  the tail.
+- **OpenAPI is a test, not a description.** Curling each route exposed a real mismatch worth
+  documenting: a malformed UUID does not match the route, so Symfony returns its framework 404
+  page, while a well-formed unknown UUID returns the JSON error. The contract now states that
+  difference instead of pretending the API is uniform.
+- **The built-in server is part of the measurement.** `php -S` with `PHP_CLI_SERVER_WORKERS=8`
+  served the load test. The percentiles describe that server and this machine; a different
+  server or a real deployment would need its own run.
