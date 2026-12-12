@@ -39,6 +39,7 @@ final class EvaluateCommand extends Command
         private string $projectDir,
         private string $llmBaseUrl,
         private string $llmModel,
+        private string $llmTimeout,
         private string $environment,
     ) {
         parent::__construct();
@@ -160,6 +161,7 @@ final class EvaluateCommand extends Command
             $isLlm ? $modelParameters : 'n/a',
             $isLlm ? $modelQuantization : 'n/a',
             $isLlm ? $this->endpoint($this->llmBaseUrl) : 'n/a (in-process baseline)',
+            $isLlm ? $this->llmTimeout.' s' : 'n/a (in-process baseline)',
             PHP_VERSION,
             $this->environment,
             $categoryScore,

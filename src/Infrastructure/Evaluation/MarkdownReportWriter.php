@@ -59,6 +59,7 @@ final readonly class MarkdownReportWriter
             ['Model parameters', $report->modelParameters],
             ['Quantization', $report->modelQuantization],
             ['Endpoint host', $report->endpoint],
+            ['Request timeout', $report->requestTimeout],
             ['Date (UTC)', $report->date],
             ['Commit', '`'.$report->commit.'`'],
             ['Dataset', '`'.$report->datasetPath.'`'],

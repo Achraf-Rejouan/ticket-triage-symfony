@@ -24,6 +24,7 @@ final readonly class EvaluationReport
         public string $modelParameters,
         public string $modelQuantization,
         public string $endpoint,
+        public string $requestTimeout,
         public string $phpVersion,
         public string $environment,
         public FieldScore $category,

@@ -62,6 +62,7 @@ services:
             $projectDir: '%kernel.project_dir%'
             $llmBaseUrl: '%env(LLM_BASE_URL)%'
             $llmModel: '%env(LLM_MODEL)%'
+            $llmTimeout: '%env(LLM_TIMEOUT)%'
             $environment: '%kernel.environment%'
 
 when@test:
