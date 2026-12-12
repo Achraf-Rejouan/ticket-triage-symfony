@@ -112,18 +112,48 @@ before hashing and storage.
    LLM results have `method: llm`. Both store `attempts`, `latency_ms` and token counts when the
    provider reported them.
 
-With `LLM_BASE_URL` empty, the adapter raises a permanent error and every ticket is classified by
-the rules baseline. That is the default `docker compose up` behaviour and how the system satisfies
-NFR5. To use a local Ollama instead:
+With `LLM_BASE_URL` empty (clear it in `.env`), the adapter raises a permanent error and every
+ticket is classified by the rules baseline. That is how the system satisfies NFR5. To use the
+local Ollama on this machine:
 
 ```bash
-LLM_BASE_URL=http://host.docker.internal:11434/v1 \
-LLM_MODEL=llama3.2 \
-docker compose up -d --build
+# 1. Bind Ollama to docker0 only, never 0.0.0.0.
+sudo mkdir -p /etc/systemd/system/ollama.service.d
+sudo tee /etc/systemd/system/ollama.service.d/override.conf >/dev/null <<'EOF'
+[Unit]
+After=docker.service
+Wants=docker.service
+
+[Service]
+Environment="OLLAMA_HOST=172.17.0.1:11434"
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+
+# 2. Point the containers at the docker0 address. The compose network gateway
+#    is 172.19.0.1, so host-gateway would point at the wrong host address.
+#    This is set by extra_hosts in docker-compose.yml.
+# 3. Use the model from .env / .env.example:
+LLM_BASE_URL=http://host.docker.internal:11434/v1
+LLM_MODEL=qwen2.5:7b
+
+docker compose up -d app worker
+docker compose exec app curl -s http://host.docker.internal:11434/api/tags
 ```
 
 `LLM_API_KEY` is optional (Ollama ignores it); `LLM_TIMEOUT` defaults to 10 seconds. The variables
 are passed to both `app` and `worker` by `docker-compose.yml`.
+
+To revert the host change:
+
+```bash
+sudo rm /etc/systemd/system/ollama.service.d/override.conf
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+```
+
+The service then returns to its packaged configuration (loopback only). The commands and their
+output are recorded in `docs/evidence/ollama-setup.md`.
 
 ## Commands
 

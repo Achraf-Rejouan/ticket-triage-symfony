@@ -17,6 +17,10 @@ services:
     build: .
     ports:
       - "8080:8080"
+    # Ollama listens only on the docker0 address. The compose network gateway
+    # is 172.19.0.1, so host-gateway would point at the wrong host address.
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"
     environment:
       APP_ENV: dev
       APP_DEBUG: "1"
@@ -47,6 +51,9 @@ services:
 
   worker:
     build: .
+    # See the app service: docker0's address, not the compose gateway.
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"
     environment:
       APP_ENV: dev
       APP_DEBUG: "1"
