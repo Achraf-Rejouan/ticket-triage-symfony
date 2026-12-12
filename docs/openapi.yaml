@@ -1,0 +1,393 @@
+openapi: 3.0.3
+info:
+  title: TicketTriage API
+  description: |
+    Asynchronous support-ticket classification API. A ticket is stored as
+    `PENDING` and classified by a Messenger worker; the create call does not
+    wait for the model.
+
+    Every `/api` route requires the shared `X-API-Key` header. `/health` is
+    open. Error responses are JSON objects with a single `error` string.
+  version: "1"
+
+servers:
+  - url: http://localhost:8080
+    description: Local Docker Compose stack
+
+security:
+  - ApiKeyAuth: []
+
+tags:
+  - name: Tickets
+  - name: Health
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Liveness and database check
+      security: []
+      responses:
+        "200":
+          description: The API and database are reachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthOk"
+        "503":
+          description: The API is up but the database query failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthError"
+
+  /api/tickets:
+    post:
+      tags: [Tickets]
+      summary: Create a ticket and enqueue it for classification
+      description: |
+        The `Idempotency-Key` is required. Repeating the same key with the same
+        payload returns the existing ticket with `200`; reusing the key with a
+        different payload returns `409`. The payload is trimmed before hashing.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketInput"
+      responses:
+        "202":
+          description: New ticket stored and queued for classification.
+          headers:
+            Location:
+              description: Path of the created ticket.
+              schema:
+                type: string
+                example: /api/tickets/3f0c2f3e-7d1a-4c55-9a2b-0e6f0d4c1a11
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketAccepted"
+        "200":
+          description: Idempotent replay; the key and payload already exist.
+          headers:
+            Location:
+              description: Path of the existing ticket.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketAccepted"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          description: The Idempotency-Key was already used with a different payload.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: This Idempotency-Key was already used with a different payload.
+        "422":
+          description: The JSON object is valid but a ticket field is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: '"body" is required and must be a string.'
+
+    get:
+      tags: [Tickets]
+      summary: List tickets with filters and offset pagination
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: "#/components/schemas/TicketStatus"
+        - name: category
+          in: query
+          schema:
+            $ref: "#/components/schemas/Category"
+        - name: priority
+          in: query
+          schema:
+            $ref: "#/components/schemas/Priority"
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: One page of tickets, newest first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/tickets/{id}:
+    get:
+      tags: [Tickets]
+      summary: Read one ticket and its classification
+      description: |
+        `id` must be a UUID. A malformed path segment does not match this route
+        and Symfony returns its framework 404 page; the JSON `Ticket not found.`
+        response applies to a well-formed UUID that does not exist.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      responses:
+        "200":
+          description: The ticket. `classification` is null while it is pending.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No ticket exists for a well-formed UUID.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Ticket not found.
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated key, at most 255 characters, unique per payload.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 255
+
+  responses:
+    Unauthorized:
+      description: The X-API-Key header is missing or does not match the configured key.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            missing:
+              value:
+                error: The X-API-Key header is required.
+            wrong:
+              value:
+                error: Invalid API key.
+    BadRequest:
+      description: A header, query parameter or JSON body is malformed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            missingIdempotencyKey:
+              value:
+                error: The Idempotency-Key header is required.
+            invalidJson:
+              value:
+                error: The request body must be valid JSON.
+            invalidFilter:
+              value:
+                error: 'Invalid "status" filter. Allowed values: PENDING, CLASSIFIED, FALLBACK, FAILED.'
+            invalidPage:
+              value:
+                error: '"page" must be a positive integer.'
+
+  schemas:
+    TicketInput:
+      type: object
+      required: [subject, body]
+      additionalProperties: true
+      properties:
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Trimmed before hashing and storage.
+        body:
+          type: string
+          minLength: 1
+          maxLength: 20000
+          description: Trimmed before hashing and storage. Untrusted text.
+
+    TicketAccepted:
+      type: object
+      required: [id, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/TicketStatus"
+
+    Ticket:
+      type: object
+      required: [id, subject, body, status, created_at, updated_at, classification]
+      properties:
+        id:
+          type: string
+          format: uuid
+        subject:
+          type: string
+        body:
+          type: string
+        status:
+          $ref: "#/components/schemas/TicketStatus"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        classification:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Classification"
+
+    TicketPage:
+      type: object
+      required: [items, page, per_page, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ticket"
+        page:
+          type: integer
+          minimum: 1
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+
+    Classification:
+      type: object
+      required:
+        - category
+        - priority
+        - language
+        - summary
+        - method
+        - attempts
+        - created_at
+      properties:
+        category:
+          $ref: "#/components/schemas/Category"
+        priority:
+          $ref: "#/components/schemas/Priority"
+        language:
+          $ref: "#/components/schemas/Language"
+        summary:
+          type: string
+          maxLength: 200
+        method:
+          type: string
+          enum: [llm, rules]
+        provider:
+          type: string
+          nullable: true
+          description: Null for a rules result.
+        model:
+          type: string
+          nullable: true
+          description: Null for a rules result.
+        attempts:
+          type: integer
+          minimum: 1
+          description: LLM attempts in the delivery that stored this result.
+        latency_ms:
+          type: integer
+          nullable: true
+        prompt_tokens:
+          type: integer
+          nullable: true
+        completion_tokens:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    TicketStatus:
+      type: string
+      enum: [PENDING, CLASSIFIED, FALLBACK, FAILED]
+
+    Category:
+      type: string
+      enum: [billing, technical_issue, account_access, feature_request, other]
+
+    Priority:
+      type: string
+      enum: [low, medium, high, urgent]
+
+    Language:
+      type: string
+      enum: [fr, en, ar]
+
+    HealthOk:
+      type: object
+      required: [status, database]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        database:
+          type: string
+          enum: [ok]
+
+    HealthError:
+      type: object
+      required: [status, database]
+      properties:
+        status:
+          type: string
+          enum: [error]
+        database:
+          type: string
+          enum: [unavailable]
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
