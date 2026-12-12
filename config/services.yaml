@@ -29,7 +29,36 @@ services:
     App\Application\Ticket\TicketRepository:
         alias: App\Infrastructure\Doctrine\DoctrineTicketRepository
 
+    App\Application\Ticket\ClassifyTicketDispatcher:
+        alias: App\Infrastructure\Messenger\MessengerClassifyTicketDispatcher
+
+    App\Application\Classification\LlmClient:
+        alias: App\Infrastructure\Llm\OpenAiCompatibleLlmClient
+
+    App\Application\Classification\FallbackClassifier:
+        alias: App\Infrastructure\Classification\RulesClassifier
+
+    App\Application\Classification\Classifier:
+        alias: App\Application\Classification\ClassificationPipeline
+
+    App\Infrastructure\Llm\OpenAiCompatibleLlmClient:
+        arguments:
+            $baseUrl: '%env(LLM_BASE_URL)%'
+            $model: '%env(LLM_MODEL)%'
+            $apiKey: '%env(LLM_API_KEY)%'
+            $timeoutSeconds: '%env(float:LLM_TIMEOUT)%'
+
     # The shared API key is configuration, not a service parameter.
     App\Infrastructure\Security\ApiKeySubscriber:
         arguments:
             $apiKey: '%env(API_KEY)%'
+
+when@test:
+    services:
+        # Tests script the provider; they never call the network.
+        App\Application\Classification\LlmClient:
+            alias: App\Infrastructure\Llm\FakeLlmClient
+        # Public so the test suite can inspect and script the fake.
+        App\Infrastructure\Llm\FakeLlmClient:
+            public: true
+

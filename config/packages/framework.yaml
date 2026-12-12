@@ -2,6 +2,9 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    # The OpenAI-compatible adapter uses the shared HTTP client.
+    http_client: ~
+
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 

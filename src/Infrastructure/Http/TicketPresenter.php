@@ -41,7 +41,7 @@ final class TicketPresenter
             'priority' => $classification->getPriority()->value,
             'language' => $classification->getLanguage()->value,
             'summary' => $classification->getSummary(),
-            'method' => $classification->getMethod(),
+            'method' => $classification->getMethod()->value,
             'provider' => $classification->getProvider(),
             'model' => $classification->getModel(),
             'attempts' => $classification->getAttempts(),

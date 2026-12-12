@@ -26,6 +26,11 @@ interface TicketRepository
     public function findByIdempotencyKey(string $idempotencyKey): ?Ticket;
 
     /**
+     * Persists the ticket and, when present, its classification in one flush.
+     */
+    public function save(Ticket $ticket): void;
+
+    /**
      * @return list<Ticket>
      */
     public function search(TicketFilter $filter): array;

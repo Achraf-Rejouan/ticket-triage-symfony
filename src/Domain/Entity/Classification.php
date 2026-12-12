@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Entity;
 
 use App\Domain\Enum\Category;
+use App\Domain\Enum\ClassificationMethod;
 use App\Domain\Enum\Language;
 use App\Domain\Enum\Priority;
 use Doctrine\ORM\Mapping as ORM;
@@ -34,8 +35,8 @@ class Classification
     #[ORM\Column(length: 200)]
     private string $summary;
 
-    #[ORM\Column(length: 10)]
-    private string $method;
+    #[ORM\Column(type: 'string', length: 10, enumType: ClassificationMethod::class)]
+    private ClassificationMethod $method;
 
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $provider = null;
@@ -64,7 +65,7 @@ class Classification
         Priority $priority,
         Language $language,
         string $summary,
-        string $method,
+        ClassificationMethod $method,
         int $attempts,
         ?string $provider = null,
         ?string $model = null,
@@ -114,7 +115,7 @@ class Classification
         return $this->summary;
     }
 
-    public function getMethod(): string
+    public function getMethod(): ClassificationMethod
     {
         return $this->method;
     }

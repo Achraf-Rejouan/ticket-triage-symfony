@@ -36,6 +36,15 @@ final readonly class TicketContent
         );
     }
 
+    /**
+     * Rebuilds the value object from already validated storage. The row was
+     * checked on intake, so this does not repeat the validation.
+     */
+    public static function fromStored(string $subject, string $body): self
+    {
+        return new self($subject, $body);
+    }
+
     public function hash(): string
     {
         $json = json_encode(

@@ -25,6 +25,10 @@ services:
       DEFAULT_URI: http://localhost:8080
       MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
       API_KEY: ${API_KEY:-local-dev-key}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-10}
       # The built-in server is single-process by default; workers are needed
       # for the concurrency check to produce real parallel requests.
       PHP_CLI_SERVER_WORKERS: "8"
@@ -51,6 +55,10 @@ services:
       DEFAULT_URI: http://localhost:8080
       MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
       API_KEY: ${API_KEY:-local-dev-key}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-10}
     depends_on:
       app:
         condition: service_healthy

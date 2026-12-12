@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
+use App\Domain\Enum\ClassificationMethod;
 use App\Domain\Enum\TicketStatus;
 use App\Domain\ValueObject\TicketContent;
 use Doctrine\ORM\Mapping as ORM;
@@ -102,6 +103,28 @@ class Ticket
     public function setClassification(Classification $classification): void
     {
         $this->classification = $classification;
+    }
+
+    public function markClassified(ClassificationMethod $method): void
+    {
+        $this->transitionTo(
+            ClassificationMethod::Llm === $method ? TicketStatus::Classified : TicketStatus::Fallback,
+        );
+    }
+
+    public function markFailed(): void
+    {
+        $this->transitionTo(TicketStatus::Failed);
+    }
+
+    private function transitionTo(TicketStatus $status): void
+    {
+        if (TicketStatus::Pending !== $this->status) {
+            throw new \DomainException(sprintf('Ticket %s cannot move from %s to %s.', $this->id, $this->status->value, $status->value));
+        }
+
+        $this->status = $status;
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     private static function generateUuid(): string

@@ -56,6 +56,20 @@ final readonly class DoctrineTicketRepository implements TicketRepository
         return $ticket instanceof Ticket ? $ticket : null;
     }
 
+    public function save(Ticket $ticket): void
+    {
+        $entityManager = $this->entityManager();
+        $entityManager->persist($ticket);
+
+        $classification = $ticket->getClassification();
+
+        if (null !== $classification) {
+            $entityManager->persist($classification);
+        }
+
+        $entityManager->flush();
+    }
+
     public function search(TicketFilter $filter): array
     {
         $query = $this->entityManager()

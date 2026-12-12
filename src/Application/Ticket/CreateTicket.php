@@ -9,8 +9,10 @@ use App\Domain\ValueObject\TicketContent;
 
 final readonly class CreateTicket
 {
-    public function __construct(private TicketRepository $tickets)
-    {
+    public function __construct(
+        private TicketRepository $tickets,
+        private ClassifyTicketDispatcher $dispatcher,
+    ) {
     }
 
     /**
@@ -21,6 +23,8 @@ final readonly class CreateTicket
         $ticket = new Ticket($idempotencyKey, $content);
 
         if ($this->tickets->insert($ticket)) {
+            $this->dispatcher->dispatch($ticket->getId());
+
             return CreateTicketResult::created($ticket);
         }
 

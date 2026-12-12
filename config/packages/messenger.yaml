@@ -6,7 +6,26 @@ framework:
         transports:
             async:
                 dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    # PostgreSQL LISTEN/NOTIFY does not wake a worker for a
+                    # delayed retry. Check delayed messages every second so the
+                    # 1s/2s/4s backoff is honoured instead of waiting 60s.
+                    check_delayed_interval: 1000
+                retry_strategy:
+                    # PRD FR7: at most three retries with exponential backoff.
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 2
+                    max_delay: 0
             failed:
                 dsn: 'doctrine://default?queue_name=failed&auto_setup=0'
 
-        # Routing is added with the messages it belongs to (ClassifyTicket, Phase 2).
+        routing:
+            App\Application\Message\ClassifyTicket: async
+
+        buses:
+            messenger.bus.default:
+                middleware:
+                    # Adds the redelivery count to the handler arguments before
+                    # HandleMessageMiddleware calls the handler.
+                    - App\Infrastructure\Messenger\RetryCountMiddleware
