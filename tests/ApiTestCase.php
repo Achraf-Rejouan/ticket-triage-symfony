@@ -31,7 +31,7 @@ abstract class ApiTestCase extends WebTestCase
         self::ensureDatabaseSchema();
 
         $this->client = static::createClient();
-        $this->connection()->executeStatement('TRUNCATE TABLE classifications, tickets CASCADE');
+        $this->connection()->executeStatement('TRUNCATE TABLE classifications, tickets, messenger_messages CASCADE');
     }
 
     /**
@@ -96,6 +96,14 @@ abstract class ApiTestCase extends WebTestCase
     protected function countTickets(): int
     {
         return (int) $this->connection()->fetchOne('SELECT COUNT(*) FROM tickets');
+    }
+
+    protected function countMessages(string $queue = 'default'): int
+    {
+        return (int) $this->connection()->fetchOne(
+            'SELECT COUNT(*) FROM messenger_messages WHERE queue_name = :queue',
+            ['queue' => $queue],
+        );
     }
 
     private function connection(): Connection

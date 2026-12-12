@@ -25,6 +25,7 @@ final class IdempotencyTest extends ApiTestCase
         self::assertSame($firstId, $replayed['id']);
         self::assertSame('PENDING', $replayed['status']);
         self::assertSame(1, $this->countTickets());
+        self::assertSame(1, $this->countMessages());
     }
 
     #[Test]
