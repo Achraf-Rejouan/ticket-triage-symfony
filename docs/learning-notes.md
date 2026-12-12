@@ -37,7 +37,7 @@ explain the code.
   `resetManager()` before re-reading, rather than catching the exception and reusing the manager.
 - **Insert-first idempotency.** The unique index decides which concurrent request wins. Catching
   `UniqueConstraintViolationException` and then reading the winner avoids the classic
-  check-then-insert race (see ADR 0002).
+  check-then-insert race (see ADR 0004).
 - **Kernel event listener for auth.** `ApiKeySubscriber` listens to `kernel.request`; a
   `RequestEvent` can carry a response, which short-circuits the controller with a `401`. It only
   runs for main requests and matches the `/api` prefix.
@@ -50,4 +50,45 @@ explain the code.
 - **Test database lifecycle.** The suite creates `app_test` (`doctrine:database:create`) and runs
   migrations once per process, then truncates the tables before each test. No mocking of
   PostgreSQL.
+
+## Phase 2
+
+- **A port is just an interface the use case owns.** `LlmClient` lives in `Application/`, not in
+  `Infrastructure/`. The OpenAI adapter implements it, and the fake implements it too, so the
+  pipeline never knows which one it is talking to.
+- **One bus dispatch, two processes.** `CreateTicket` dispatches `ClassifyTicket` through the
+  message bus. Because the message is routed to the `async` transport, the dispatch only writes a
+  row to `messenger_messages`; the HTTP request returns `202` without waiting for the LLM. The
+  `worker` container runs `messenger:consume async` and picks that row up.
+- **Retry flow, end to end.** The handler throws, the worker catches it, and
+  `SendFailedMessageForRetryListener` (priority `100`) decides whether to retry. It checks the
+  delivery count against `max_retries: 3`, and if a retry is allowed it sends the message back to
+  the transport with a `RedeliveryStamp` and a delay computed by the strategy (`1000 ms` times
+  `multiplier 2`). The row stays in `messenger_messages` with a future `available_at`. On the next
+  delivery `RetryCountMiddleware` reads the `RedeliveryStamp` and puts the count into a
+  `HandlerArgumentsStamp`; `HandleMessageMiddleware` passes that array as extra handler arguments,
+  which is why the handler can declare `int $retryCount = 0`.
+- **Why a custom middleware has to be listed explicitly.** Autoconfiguration tags message handlers,
+  but a class that only implements `MiddlewareInterface` is not added to a bus by itself. It must
+  appear under `framework.messenger.buses.messenger.bus.default.middleware`, before
+  `handle_message` so the stamp is present when the handler arguments are built.
+- **Re-prompt versus retry.** An invalid answer is handled in the same delivery: the pipeline calls
+  the model again with the validator's error in the prompt. A transient provider error is
+  rethrown and handled by Messenger with backoff. Keeping the two apart means a content problem
+  does not burn the three transport retries.
+- **`RedeliveryStamp` versus our own counter.** The transport owns the truth about how many times
+  a message was delivered. Reading it instead of keeping a database column means a worker restart
+  cannot lose the count, and there is only one place to look when debugging.
+- **Listener priorities decide the outcome.** `SendFailedMessageForRetryListener` runs at `100`,
+  our `MarkTicketFailedListener` at `0`, and `SendFailedMessageToFailureTransportListener` at
+  `-100`. By the time our listener runs, `WorkerMessageFailedEvent::willRetry()` already reflects
+  the retry decision, so we only mark the ticket `FAILED` when no retry is left, before the
+  message goes to the `failed` transport.
+- **Delayed retries and LISTEN/NOTIFY.** The PostgreSQL transport normally waits up to 60 s before
+  checking for a message whose `available_at` is in the future. The async transport sets
+  `check_delayed_interval: 1000` so a 1 s backoff actually waits about 1 s, not a minute. This was
+  found by an integration test that ran the real worker.
+- **Idempotent consumption.** A redelivered message for a ticket that is no longer `PENDING` is
+  acknowledged without calling the model again. The status check is the cheap guard; the unique
+  primary key on `classifications.ticket_id` is the database-level guarantee behind it.
 

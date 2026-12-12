@@ -5,25 +5,36 @@ an LLM that is treated as an unreliable dependency: output is validated, retried
 a rules-based fallback when it fails. Classification is asynchronous, idempotent and measured
 against a labelled evaluation set.
 
-**Status: Phase 1.** The intake API exists: tickets are validated, stored and read back, with API
-key authentication and database-enforced idempotency. Classification itself does not exist yet,
-so tickets stay `PENDING`. See `docs/PRD.md` §11 for the plan.
+**Status: Phase 2.** The intake API and the asynchronous classification pipeline exist. A ticket
+is classified by an OpenAI-compatible LLM, its output is validated, a bad answer is re-prompted
+once, transient errors are retried by Messenger, and the rules classifier takes over when the LLM
+cannot deliver. Tickets reach `CLASSIFIED` or `FALLBACK`. See `docs/PRD.md` §11 for the plan.
 
 ## What exists today
 
 - Symfony 7.4 LTS, PHP 8.3 in containers, `declare(strict_types=1)` everywhere.
 - Docker Compose stack with `app`, `worker` and `db` (PostgreSQL 16). The database has **no host
   port**; the app and worker reach it over the Compose network.
-- Domain enums (`Category`, `Priority`, `Language`, `TicketStatus`), the `Ticket` and
-  `Classification` entities, and Doctrine migrations for both tables and the Messenger transport.
+- Domain enums (`Category`, `Priority`, `Language`, `TicketStatus`, `ClassificationMethod`), the
+  `Ticket` and `Classification` entities, and Doctrine migrations for both tables and the Messenger
+  transport.
 - `POST /api/tickets`, `GET /api/tickets/{id}`, `GET /api/tickets` (filters and pagination) and
   `GET /health`.
 - `X-API-Key` authentication for every `/api` route; `/health` is intentionally open.
 - Idempotency enforced by a unique constraint on `idempotency_key`. The handler inserts first and
   reads the existing row only after the unique violation, so two concurrent requests cannot both
   create a ticket.
-- PHPUnit integration tests against the real PostgreSQL database (21 tests): lifecycle,
-  authentication, idempotency, validation and health.
+- Asynchronous classification through Messenger's Doctrine transport: `POST` dispatches
+  `ClassifyTicket`, the `worker` container consumes it.
+- An OpenAI-compatible `LlmClient` adapter (works with Ollama), a scripted `FakeLlmClient` for
+  tests, and a keyword-based `RulesClassifier` baseline for French, English and Arabic.
+- Schema validation against PRD §4, one re-prompt with the validation error, three transport
+  retries with exponential backoff, and a rules fallback with status `FALLBACK`.
+- Provider, model, attempts, latency and token counts stored on every classification.
+- A `failed` Messenger transport, and a listener that moves a ticket to `FAILED` when a message
+  will not be retried.
+- PHPUnit tests against the real PostgreSQL database and the real Messenger transport (51 tests):
+  lifecycle, authentication, idempotency, validation, health, and the classification flows.
 - `scripts/concurrency-check.sh` fires 50 parallel requests with one key and reports the row
   count and the distinct ticket ids returned.
 - GitHub Actions workflow running lint, static analysis and tests against PostgreSQL 16. **It has
@@ -77,6 +88,36 @@ Limits: `subject` is required and at most 255 characters, `body` is required and
 characters, `Idempotency-Key` is required and at most 255 characters. Both fields are trimmed
 before hashing and storage.
 
+## How a ticket is classified
+
+1. `POST /api/tickets` stores the ticket as `PENDING` and dispatches `ClassifyTicket` to the
+   `async` transport. The response does not wait for the provider.
+2. The worker calls the `LlmClient` port. The prompt puts the ticket text in a `<ticket>` block and
+   tells the model that the block is data, not instructions (PRD NFR3).
+3. `OutputValidator` checks the answer against PRD §4: the four enums and a summary of at most
+   200 characters. Nothing is stored before it passes.
+4. Invalid output is re-prompted **once** with the validator's message. A second invalid answer
+   falls back to the rules classifier.
+5. Timeout, HTTP 429 and 5xx are transient. The pipeline rethrows and Messenger retries three
+   times, with delays of roughly 1 s, 2 s and 4 s. On the fourth delivery the pipeline falls back
+   instead of throwing.
+6. Rules results have `status: FALLBACK`, `method: rules`, and `provider`/`model` set to `null`.
+   LLM results have `method: llm`. Both store `attempts`, `latency_ms` and token counts when the
+   provider reported them.
+
+With `LLM_BASE_URL` empty, the adapter raises a permanent error and every ticket is classified by
+the rules baseline. That is the default `docker compose up` behaviour and how the system satisfies
+NFR5. To use a local Ollama instead:
+
+```bash
+LLM_BASE_URL=http://host.docker.internal:11434/v1 \
+LLM_MODEL=llama3.2 \
+docker compose up -d --build
+```
+
+`LLM_API_KEY` is optional (Ollama ignores it); `LLM_TIMEOUT` defaults to 10 seconds. The variables
+are passed to both `app` and `worker` by `docker-compose.yml`.
+
 ## Commands
 
 | Command | Purpose |
@@ -99,7 +140,20 @@ build them.
 ## Tests and measured evidence
 
 Tests use the real PostgreSQL service, not a mock or SQLite. The database is derived from
-`DATABASE_URL` with the `_test` suffix from `config/packages/doctrine.yaml`.
+`DATABASE_URL` with the `_test` suffix from `config/packages/doctrine.yaml`. Classification flow
+tests also use the real Doctrine Messenger transport and a real `Worker`; only the external LLM is
+replaced by `FakeLlmClient`, which is what makes the retry timings deterministic.
+
+At the Phase 2 commit the suite reported:
+
+```text
+OK (51 tests, 226 assertions)
+```
+
+The worker-level tests cover: valid output, one re-prompt, rules fallback after two invalid
+answers, a transient error recovered by the transport, exhausted retries falling back, and the
+`FAILED` transition. The raw output, date, commit and environment are in
+`docs/evidence/phase-2.md`.
 
 The concurrency check was run against the stack with 8 PHP built-in server workers:
 
@@ -116,9 +170,15 @@ The raw output, date, commit and environment are in `docs/evidence/concurrency-c
 
 ## Known limits
 
-- **`POST /api/tickets` does not enqueue `ClassifyTicket` yet.** FR1's enqueue half, FR5 to FR9
-  (LLM pipeline, validation, retry, fallback) and the worker's handler arrive in Phase 2.
-  A created ticket therefore stays `PENDING` forever for now.
+- **No real-provider numbers exist yet.** All Phase 2 behaviour is exercised with
+  `FakeLlmClient`, whose output is deterministic and is never reported as model performance. There
+  is no accuracy, latency or token measurement against a hosted provider or Ollama. The evaluation
+  command in Phase 4 will produce those numbers, from `RulesClassifier` and a real provider only.
+- **The rules baseline is keyword matching.** It recognises French, English and Arabic keywords
+  and picks the first matching category in a fixed order. It is a fallback and a baseline, not a
+  trained classifier.
+- **A fallback is not retried later.** Once a ticket is `FALLBACK`, it stays that way; there is no
+  background job that re-classifies it with the LLM when the provider recovers.
 - `GET /health` is unauthenticated so an orchestrator can probe it without a secret. Every
   `/api` route requires `X-API-Key`.
 - The GitHub Actions workflow is committed but has not run on GitHub; CI is not proven green.
@@ -127,8 +187,7 @@ The raw output, date, commit and environment are in `docs/evidence/concurrency-c
 - The app image includes dev dependencies so tests can run inside the container.
 - Host PHP is 8.5 while the containers pin PHP 8.3. Composer's `platform.php` is set to `8.3`, so
   `composer.lock` matches the container.
-- No evaluation or load-test figures exist yet. Anything not measured is reported as "not
-  measured".
+- No load-test figures exist yet. Anything not measured is reported as "not measured".
 
 ## Documentation
 

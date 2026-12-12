@@ -1,4 +1,4 @@
-# ADR 0002: Idempotency through a unique constraint and insert-first handling
+# ADR 0004: Idempotency through a unique constraint and insert-first handling
 
 - Status: accepted
 - Date: 2026-12-11
