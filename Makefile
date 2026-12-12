@@ -1,5 +1,6 @@
 COMPOSE ?= docker compose
 CONSOLE = $(COMPOSE) exec app php bin/console
+EVAL_PROVIDER ?= rules
 
 .PHONY: help up down logs lint analyse test console migrate eval concurrency load
 
@@ -13,7 +14,7 @@ help:
 	@echo "make console      Open a bin/console prompt inside the app container"
 	@echo "make migrate      Run Doctrine migrations inside the app container"
 	@echo "make concurrency  Fire 50 parallel requests with one Idempotency-Key"
-	@echo "make eval         Not available yet (PRD Phase 4)"
+	@echo "make eval         Evaluate the rules baseline (EVAL_PROVIDER=llm for the real provider)"
 	@echo "make load         Not available yet (PRD Phase 5)"
 
 up:
@@ -42,9 +43,13 @@ console:
 migrate:
 	$(CONSOLE) doctrine:migrations:migrate --no-interaction
 
+# The image excludes .git and docs/, so mount both: the report records the
+# commit and is written where the repository can keep it.
 eval:
-	@echo "make eval is not available yet: bin/console app:eval arrives in PRD Phase 4."
-	@exit 1
+	$(COMPOSE) run --rm \
+		-v "$$(pwd)/.git:/app/.git:ro" \
+		-v "$$(pwd)/docs/evidence:/app/docs/evidence" \
+		app php bin/console app:eval --provider=$(EVAL_PROVIDER)
 
 concurrency:
 	./scripts/concurrency-check.sh
