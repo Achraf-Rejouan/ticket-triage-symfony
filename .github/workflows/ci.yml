@@ -31,9 +31,19 @@ jobs:
       API_KEY: ci-api-key
       DEFAULT_URI: http://localhost
       DATABASE_URL: 'postgresql://app:app@127.0.0.1:5432/app?serverVersion=16&charset=utf8'
+      MESSENGER_TRANSPORT_DSN: 'doctrine://default?auto_setup=0'
+      LLM_BASE_URL: ''
+      LLM_MODEL: ''
+      LLM_API_KEY: ''
+      LLM_TIMEOUT: '10'
 
     steps:
       - uses: actions/checkout@v4
+
+      # Symfony's test bootstrap reads .env; the tests use the fake LLM, but
+      # the container still needs the variable names to exist.
+      - name: Prepare environment file
+        run: cp .env.example .env
 
       - uses: shivammathur/setup-php@v2
         with:
