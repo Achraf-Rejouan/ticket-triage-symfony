@@ -135,3 +135,25 @@ explain the code.
   `.env`. The subprocess worker inherits the same environment and therefore the same test database.
   The workflow has not run on GitHub yet, so this is configured, not proven.
 
+
+## Phase 4: evaluating a classifier honestly
+
+- **Macro-F1 averages classes, not tickets.** F1 for one class is `2PR / (P + R)`, where precision
+  is "of the tickets predicted as this class, how many were right" and recall is "of the tickets
+  that truly are this class, how many did we find". Macro-F1 takes the plain mean of the per-class
+  F1 values, so a small class counts as much as a large one. That is why it is lower than accuracy
+  when `other` is rarely predicted: 24 of 120 tickets, but only 4 recalled in the first LLM run.
+- **A confusion matrix is a table you can audit.** Rows are the true label, columns are the
+  prediction, and the diagonal is correct. A `failed` column keeps tickets with no valid answer in
+  the table instead of deleting them; that is why every row totals 24 in the report.
+- **A missing answer is a wrong answer.** The scorer gives the true class a false negative and no
+  predicted class a false positive. Dropping failed tickets would inflate accuracy, so the
+  denominator stays at 120.
+- **Percentiles use the nearest rank.** With 120 values, p50 is the 60th sorted value and p95 is
+  the 114th. No average of two neighbours is invented, so every reported latency is a real ticket.
+- **A Markdown fence is presentation.** `JsonCodeFence` removes exactly one fence that wraps the
+  whole answer; text before it still fails validation. Ollama returned bare JSON in both full runs,
+  so the fence-strip count was 0, but production now tolerates the common local-model habit.
+- **Two identical runs are a result, not a bug.** Temperature is 0 and the prompt is fixed, so the
+  model made the same 120 predictions twice. The only variance was latency (p50 7394.7 vs
+  7397.8 ms). The four timeouts also repeated: 10 seconds is close to the model's p95.

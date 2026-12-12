@@ -18,7 +18,7 @@ the report says so.
 | Priority | `low`, `medium`, `high`, `urgent` | 30 |
 
 The dataset is fully crossed: every (language, category, priority) combination occurs exactly
-twice, for 3 × 5 × 4 × 2 = 120 tickets. Ten of the 40 Arabic tickets use Tunisian Arabic mixed
+twice, for 3 × 5 × 4 × 2 = 120 tickets. Some of the 40 Arabic tickets use Tunisian Arabic mixed
 with French words (for example `الكارت`, `الكوموند`, `الخلاص`); the others are in Modern Standard
 Arabic. Both are labelled `ar`, as PRD §4 defines.
 

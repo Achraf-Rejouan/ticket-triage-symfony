@@ -3,7 +3,7 @@
 This document describes the system as it exists. Anything planned is explicitly marked as
 planned and points to the PRD phase that will build it.
 
-## Current state (Phase 3)
+## Current state (Phase 4)
 
 ```mermaid
 flowchart LR
@@ -14,6 +14,8 @@ flowchart LR
   Worker -->|Doctrine DBAL| DB
   Worker -->|HTTP chat completions| LLM[OpenAI-compatible provider<br/>or local Ollama]
   Worker -->|after retries| Failed[(failed transport)]
+  Eval[bin/console app:eval] -->|direct HTTP| LLM
+  Eval -->|reads| Dataset[(data/eval/tickets.jsonl)]
   DB --- Q
 ```
 
@@ -50,12 +52,18 @@ on `Domain`. The Application layer never imports Doctrine or Symfony HttpClient.
   `OutputValidator`, `ClassificationPipeline`, `ClassificationOutcome`, `RawLlmOutput` and the
   transient/permanent/invalid-output exceptions.
 - `Application/Message`: `ClassifyTicket` and `ClassifyTicketHandler`.
+- `Application/Evaluation`: `LabeledTicket`, `TicketPrediction`, `RunResult`, `Scorer` (accuracy,
+  macro-F1, per-class precision/recall), `ConfusionMatrix`, `Latency`, `EvaluationRunner` and the
+  plain report value object.
 - `Infrastructure/Doctrine/DoctrineTicketRepository`: the only class that knows SQL.
 - `Infrastructure/Http`: thin controllers and the response presenter.
 - `Infrastructure/Llm`: `OpenAiCompatibleLlmClient` and the test-only `FakeLlmClient`.
 - `Infrastructure/Classification/RulesClassifier`: the keyword baseline.
 - `Infrastructure/Messenger`: `MessengerClassifyTicketDispatcher`, `RetryCountMiddleware` and
   `MarkTicketFailedListener`.
+- `Infrastructure/Evaluation`: `JsonlTicketLoader`, `GitRevision` and `MarkdownReportWriter`.
+- `Command/EvaluateCommand`: `app:eval`, which refuses `FakeLlmClient` and writes to
+  `docs/evidence/` by default.
 - `Infrastructure/Security/ApiKeySubscriber`: rejects `/api` requests without a valid
   `X-API-Key`.
 
@@ -92,6 +100,19 @@ The unique constraint, not a `SELECT` followed by an `INSERT`, is what guarantee
 7. If the pipeline itself throws, the message is retried and then sent to the `failed` transport.
    `MarkTicketFailedListener` moves a ticket that will not be retried from `PENDING` to `FAILED`.
 
+### Evaluation flow: `app:eval`
+
+1. `JsonlTicketLoader` validates every row of `data/eval/tickets.jsonl` before any prediction, so a
+   malformed label fails the command instead of producing partial numbers.
+2. `EvaluationRunner` runs either `RulesClassifier` (baseline) or the real `LlmClient` directly.
+   The LLM path does one validation and one re-prompt; it has no Messenger retry and no rules
+   fallback, so a failure stays a failure.
+3. `Scorer` and `ConfusionMatrix` compute the metrics over all 120 rows. A null prediction is
+   counted as wrong rather than dropped.
+4. `MarkdownReportWriter` writes provenance, per-class tables, the category matrix, run counters
+   and nearest-rank latency percentiles. `GitRevision` reads the hash without shelling out, so the
+   image mounts `.git` read-only for the run.
+
 ### Request flow: reads and health
 
 - `GET /api/tickets/{id}` returns the ticket and its classification, or `classification: null`
@@ -117,8 +138,10 @@ The `ticket_id` primary key is also the one-classification-per-ticket guarantee.
 - Phase 3 completed: the §8 failure-mode tests, including a killed worker, a total LLM outage,
   hostile input and an unreachable database. CI is configured for the whole suite but has not run
   on GitHub yet.
-- Phase 4: evaluation dataset and `bin/console app:eval`.
-- Phase 5: k6 load test, OpenAPI, final documentation.
+- Phase 4 completed: the synthetic 120-ticket dataset, the rules and real-LLM evaluation runs, and
+  the metric unit tests. The human label review in `data/eval/REVIEW.md` is still pending.
+- Phase 5: the k6 load test, its measured throughput and queue-drain numbers, OpenAPI and final
+  documentation.
 
 ## Runtime configuration
 
