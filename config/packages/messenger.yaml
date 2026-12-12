@@ -11,6 +11,11 @@ framework:
                     # delayed retry. Check delayed messages every second so the
                     # 1s/2s/4s backoff is honoured instead of waiting 60s.
                     check_delayed_interval: 1000
+                    # A worker killed after receiving a message leaves
+                    # delivered_at set. Redeliver after one minute instead of
+                    # the Doctrine default of one hour. LLM_TIMEOUT is 10s, so a
+                    # live call cannot run long enough to be redelivered.
+                    redeliver_timeout: 60
                 retry_strategy:
                     # PRD FR7: at most three retries with exponential backoff.
                     max_retries: 3
@@ -29,3 +34,16 @@ framework:
                     # Adds the redelivery count to the handler arguments before
                     # HandleMessageMiddleware calls the handler.
                     - App\Infrastructure\Messenger\RetryCountMiddleware
+
+when@test:
+    framework:
+        messenger:
+            transports:
+                async:
+                    options:
+                        # The killed-worker test cannot wait a minute. Two
+                        # seconds is longer than the fake's scripted work and
+                        # short enough to keep the suite fast. Production keeps
+                        # the 60s value above.
+                        redeliver_timeout: 2
+

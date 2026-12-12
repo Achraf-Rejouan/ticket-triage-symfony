@@ -72,3 +72,40 @@ and moves the ticket from `PENDING` to `FAILED`, so it does not stay `PENDING` f
   that actually produced the row.
 - The failure transport must be configured and inspected (`messenger:failed:show`); a `FAILED`
   ticket means the pipeline, not the provider, broke.
+
+## Addendum: redelivery timeout for a killed worker (Phase 3)
+
+### Context
+
+The Doctrine transport marks a message with `delivered_at` when a worker receives it. If the
+worker process dies before acknowledging it (for example, `SIGKILL`), no failure event is
+dispatched and the normal retry listener never runs. The only way the message becomes available
+again is the transport's `redeliver_timeout`, which defaults to 3600 seconds. That default means a
+killed worker can leave a ticket unprocessed for an hour.
+
+### Decision
+
+- The production `async` transport sets `redeliver_timeout: 60`.
+- The `when@test` block sets `redeliver_timeout: 2` so the killed-worker integration test can wait
+  a few seconds instead of an hour. This is a test-only value; it is not read in dev or prod.
+- The handler's existing guard makes redelivery safe: if the ticket is no longer `PENDING`, the
+  message is acknowledged without a second classification. The primary key on
+  `classifications.ticket_id` is the database-level backstop.
+
+### Alternatives considered
+
+- **Keep the 3600-second default.** Rejected: a worker restart would leave a ticket stuck for an
+  hour, which contradicts the "none lost" goal even though the row still exists.
+- **Use a few seconds in production too.** Rejected: `redeliver_timeout` must be longer than the
+  slowest legitimate handler run. With `LLM_TIMEOUT=10`, a 60-second timeout leaves a wide margin;
+  a two-second timeout would duplicate live calls routinely.
+- **Make the test wait an hour.** Rejected: it would make the suite unusable. A test-only override
+  exercises the same transport code with a shorter clock.
+
+### Consequences
+
+- A worker killed mid-processing is recovered after at most about 60 seconds in production.
+- A handler that legitimately runs longer than 60 seconds could be delivered twice. The current
+  handler cannot: the HTTP timeout is 10 seconds and the rules fallback is in-process.
+- The test proves the transport's redelivery mechanism itself, not a simulated copy of it; it runs
+  a real `messenger:consume` subprocess and kills it with `SIGKILL`.
