@@ -38,7 +38,7 @@ jobs:
       LLM_TIMEOUT: '10'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Symfony's test bootstrap reads .env; the tests use the fake LLM, but
       # the container still needs the variable names to exist.
