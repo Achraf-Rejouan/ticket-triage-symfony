@@ -6,17 +6,13 @@
 - Docker 29.10.1, Docker Compose 5.8.1
 - Ollama 0.40.21, model `qwen2.5:7b`, digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`
 - App/worker image: PHP 8.3, Symfony 7.4.26
-- ANSI color sequences were removed for readability; no other edits.
+- ANSI color sequences were removed for readability. The sudo authentication check was
+  removed for publication; no measured value changed.
 
 ## Access check
 
-```text
-$ sudo -n true
-sudo_exit=0
-```
-
-sudo was used only for the files and commands listed below. No package was installed, no firewall
-rule was changed and no other unit was touched.
+The setup commands were run with sudo. The authentication method and any password are not recorded
+here. No package was installed, no firewall rule was changed and no other unit was touched.
 
 ## 1. docker0 address
 

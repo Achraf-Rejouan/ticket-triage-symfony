@@ -5,7 +5,8 @@
 - Host: Arch Linux, kernel 7.3.8-arch1-1, PHP 8.5.13, Composer 2.11.4
 - Docker 29.10.1, Docker Compose 5.8.1
 - Containers: PHP 8.3.37, Symfony v7.4.26, PostgreSQL 16.16
-- ANSI color sequences were removed for readability; no other edits.
+- ANSI color sequences were removed for readability. The absolute project path was
+  replaced with `<project>` for publication; no measured value changed.
 - The evidence commit follows the measured code commit and changes documentation only.
 
 ## composer lint
@@ -17,7 +18,7 @@ If you need help while solving warnings, ask at https://github.com/PHP-CS-Fixer/
 
 PHP CS Fixer 3.95.33 Adalbertus by Fabien Potencier, Dariusz Ruminski and contributors.
 PHP runtime: 8.5.13
-Loaded config default from "/home/achraf_rejouan/Downloads/Projects/symfony/.php-cs-fixer.dist.php".
+Loaded config default from "<project>/.php-cs-fixer.dist.php".
 Running analysis on 11 cores with 10 files per process.
 Using cache file ".php-cs-fixer.cache".
   0/67 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
@@ -32,7 +33,7 @@ EXIT:0
 
 ```text
 $ composer analyse
-Note: Using configuration file /home/achraf_rejouan/Downloads/Projects/symfony/phpstan.neon.
+Note: Using configuration file <project>/phpstan.neon.
 
  [OK] No errors                                                                 
 
