@@ -24,8 +24,9 @@ Arabic. Both are labelled `ar`, as PRD §4 defines.
 
 Each ticket is an independent scenario. The dataset was not produced by swapping nouns in one
 template, and the category name is not written in the ticket text. The labels were assigned while
-writing and then checked mechanically for balance; they have not yet been validated against a
-second human annotator. `REVIEW.md` is the owner's 30-ticket sample for that check.
+writing and then checked mechanically for balance. They have **not** been validated by an
+independent human annotator. `REVIEW.md` records a 30-ticket check by an AI agent from the same
+model family, so it is a weak, non-independent check, not human agreement.
 
 ## How it was produced
 

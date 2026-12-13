@@ -42,9 +42,10 @@ results are below; what was not measured is under [Known limits](#known-limits).
   will not be retried. A worker killed mid-processing is recovered by transport redelivery.
 - Failure-mode tests against the real database and transport: total LLM outage, a worker killed
   with `SIGKILL` mid-processing, hostile ticket text, and an unreachable database returning `503`.
-- A 120-ticket synthetic dataset and `bin/console app:eval --provider=rules|llm`, which writes
-  accuracy, macro-F1, per-class precision/recall, the category confusion matrix, latency p50/p95
-  and provenance (provider, model, endpoint, timeout, date, commit, dataset sha256).
+- A 120-ticket synthetic dataset, a fixed-seed 30-ticket AI label check, and
+  `bin/console app:eval --provider=rules|llm`, which writes accuracy, macro-F1, per-class
+  precision/recall, the category confusion matrix, latency p50/p95 and provenance (provider,
+  model, endpoint, timeout, date, commit, dataset sha256).
 - `scripts/concurrency-check.sh`, `scripts/e2e-real-llm.sh` and `scripts/load.js` (k6).
 - GitHub Actions workflow running lint, static analysis and tests against PostgreSQL 16. No git
   remote is configured in this checkout, so `gh run list` cannot determine a repository; the
@@ -206,6 +207,7 @@ date, commit and environment. The dataset is synthetic; see
 | Quality gates (PHP 8.3.37, PHPUnit 12.5.48) | [77 tests, 396 assertions; PHPStan no errors; PHP-CS-Fixer 0 of 87 files](docs/evidence/phase-5.md) |
 | Concurrency, one idempotency key | [50 parallel POSTs: 49× `200`, 1× `202`, one ticket row, one distinct id](docs/evidence/concurrency-check.txt) |
 | Rules baseline (120 tickets) | [category 0.450 accuracy / 0.476 macro-F1 (54/120); priority 0.408 / 0.376 (49/120); language 1.000 / 1.000 (120/120)](docs/evidence/eval-rules.md) |
+| AI label check, 30 tickets (not human) | [category 0.867, priority 0.867, language 1.000; same agent family as the labels, so weak and non-independent](docs/evidence/label-review-ai.md) |
 | `qwen2.5:7b`, 10 s timeout, run 1 | [category 0.633 / 0.613 (76/120); priority 0.642 / 0.635 (77/120); language 0.967 / 0.983 (116/120); 4 provider errors; p50 7394.7 ms, p95 9709.7 ms; 906.9 s](docs/evidence/eval-llm-run-1.md) |
 | `qwen2.5:7b`, 10 s timeout, run 2 | [category 0.633 / 0.613 (76/120); priority 0.642 / 0.635 (77/120); language 0.967 / 0.983 (116/120); 4 provider errors; p50 7397.8 ms, p95 9719.5 ms; 906.6 s](docs/evidence/eval-llm-run-2.md) |
 | `qwen2.5:7b`, 30 s timeout | [category 0.658 / 0.625 (79/120); priority 0.675 / 0.662 (81/120); language 1.000 / 1.000 (120/120); 0 provider errors; p50 8245.5 ms, p95 10822.7 ms; 1028.2 s](docs/evidence/eval-llm-timeout-30s.md) |
@@ -235,19 +237,26 @@ It is a single-CPU local setup and is not a capacity benchmark.
 
 ### Label review
 
-`data/eval/REVIEW.md` is a fixed-seed sample of 30 ticket ids with their labels and tick boxes.
-**The agreement rate is not recorded in this repository, so it is not measured and is not claimed
-here.** The file is unchanged from the commit that created the dataset; no tick box is filled in.
-Once the owner fills it, the rate and any label corrections belong in that file, and a label
-change would require re-running both evaluations and archiving the superseded reports.
+`data/eval/REVIEW.md` is a fixed-seed sample of 30 tickets. It was checked by an **AI agent
+(opencode, DeepSeek V4.1 Flash Free), not by a human**. The same agent family wrote the dataset
+labels, so this is a weak, non-independent check. The per-field agreement between the agent's
+answers and the dataset labels is category 26/30 (0.867), priority 26/30 (0.867) and language
+30/30 (1.000). Eight tickets disagree on one field each; the ids, both labels and a one-line
+reason are in `data/eval/REVIEW.md`, and the comparison is in
+`docs/evidence/label-review-ai.md`. These are **AI-versus-dataset rates, not human agreement**.
+
+No label in `data/eval/tickets.jsonl` was changed. The dataset sha256 is still
+`d52fa74ac74a8a71e3d1523e3cd2617f358968c19471d61fb30a3fd86fc40360`, so the existing evaluation
+reports remain valid for it. If a correction is approved later, the superseded reports move to
+`docs/evidence/archive/` and the rules and LLM evaluations are re-run on the new hash.
 
 ## Known limits
 
-- **The dataset is synthetic and model-labelled.** The 120 tickets were written for this exercise,
-  not sampled from real support traffic, so the scores describe that set only. The fixed-seed
-  30-ticket sample in `data/eval/REVIEW.md` exists for human review, but the review and its
-  agreement rate are not recorded in this repository. `FakeLlmClient` results are never reported
-  as model performance.
+- **The dataset is synthetic and model-labelled, and the label check is AI-only.** The 120
+  tickets were written for this exercise, not sampled from real support traffic, so the scores
+  describe that set only. A fixed-seed 30-ticket sample was checked by the same agent family that
+  wrote the labels, not by a human; its agreement rates are weak and non-independent, and they are
+  not human agreement. `FakeLlmClient` results are never reported as model performance.
 - **One local 7B model on CPU.** `qwen2.5:7b` (7.6B parameters, `Q4_K_M`) ran on the host CPU
   through Ollama. Latency and accuracy are specific to that model, quantization and machine. No
   second model or hosted provider was compared.
@@ -276,8 +285,8 @@ change would require re-running both evaluations and archiving the superseded re
   identical aggregate scores and per-class tables; without row-level output this proves identical
   aggregation, not row-by-row equality.
 - **Not measured:** a second model or provider, a hosted deployment, throughput under a GPU, the
-  effect of Messenger retries on the four 10-second timeouts, human label agreement, and the
-  behaviour of the system under real production traffic.
+  effect of Messenger retries on the four 10-second timeouts, independent human label agreement
+  (the 30-ticket check is AI-only), and the behaviour of the system under real production traffic.
 
 ## Architecture decision records
 

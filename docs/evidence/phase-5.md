@@ -16,6 +16,12 @@ commands, the environment and the decisions that connect them.
 
 ## Prerequisite check: dataset and label review
 
+> **Later note (2026-12-13):** the Phase 5 measurements below were taken while the sample was
+> unreviewed. An **AI-only** check was added afterwards in
+> `docs/evidence/label-review-ai.md` and `data/eval/REVIEW.md`. No dataset label changed, and the
+> human agreement rate is still unmeasured. The AI check is weak and non-independent because the
+> same agent family wrote the labels.
+
 The Phase 5 instructions said the label review was complete and that a label change would change
 the dataset hash. The workspace did not show that. The check was:
 
@@ -330,7 +336,7 @@ Measured figures and their evidence:
 | Figure | Where it appears | Evidence |
 |---|---|---|
 | 120 rows; 40 ar / 40 en / 40 fr; 24 per category; 30 per priority; 2 per cell; sha256 `d52fa74a…` | README, architecture, dataset README, commits `f161d2f`, `bf1d392` | `docs/evidence/phase-5.md` re-count and `data/eval/tickets.jsonl` |
-| 30 review entries; 0 of 90 boxes ticked | README, `data/eval/REVIEW.md`, commit `f161d2f` | `docs/evidence/phase-5.md` prerequisite check |
+| 30 review entries; AI check category 26/30, priority 26/30, language 30/30 (not human) | README, `data/eval/REVIEW.md`, `label-review-ai.md` | `docs/evidence/label-review-ai.md` |
 | 77 tests, 396 assertions; 0 of 87 files; PHPStan no errors | README, commits `e6871f3`, `bf1d392` | `docs/evidence/phase-5.md` final gates |
 | 50 parallel POSTs; 49× `200`; 1× `202`; 1 id; 1 row | README, commit `b4dfdf4` | `docs/evidence/concurrency-check.txt` |
 | Rules 0.450/0.476/54, 0.408/0.376/49, 1.000/1.000/120 | README | `docs/evidence/eval-rules.md` |
@@ -352,8 +358,8 @@ say that instead.
 
 ## Not measured
 
-- Human agreement with the synthetic labels. `data/eval/REVIEW.md` has no filled boxes and no
-  recorded rate.
+- Human agreement with the synthetic labels. The 30-ticket check in
+  `docs/evidence/label-review-ai.md` is AI-only and non-independent; no human reviewed it.
 - Any second model, provider, quantization or GPU.
 - Throughput and latency under production traffic, a real web server, or more than one worker
   container.

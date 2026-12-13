@@ -209,8 +209,9 @@ transient error. No invalid-output error occurred in either run.
 
 ## Not measured
 
-- Human agreement with the labels. `data/eval/REVIEW.md` is ready, but the owner has not filled it
-  in, so no agreement rate is claimed.
+- Human agreement with the labels. A later **AI-only** check (2026-12-13) is recorded in
+  `docs/evidence/label-review-ai.md`, but it is weak and non-independent; no human reviewed the
+  sample, so no human agreement rate is claimed.
 - Production retry recovery for the four timed-out requests. The evaluation has no Messenger retry
   by design.
 - Any other model, provider, GPU, quantization or prompt variant. The numbers describe

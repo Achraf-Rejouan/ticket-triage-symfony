@@ -1,493 +1,358 @@
-# Evaluation labels: human review sample
+# Evaluation labels: AI review sample
 
-Thirty tickets sampled from `data/eval/tickets.jsonl` with a fixed seed:
+## Reviewer
 
-```python
-random.Random(20261212).sample(ids, 30)
-```
+- **Reviewer:** AI agent (opencode, DeepSeek V4.1 Flash Free).
+- **Not a human reviewer.** This is an AI label check, not human annotation and not an
+  independent second annotator.
+- **Conflict of interest:** the same agent family wrote the dataset labels (the dataset README
+  names DeepSeek V4.1 Flash). The check is therefore weak and non-independent.
 
-The sample is fixed; rerunning the command above returns these ids. The agreement rate is
-**not** filled in here. It is recorded after the owner reviews the labels by hand.
+## Method
 
-For each ticket, tick each field that agrees with the label. Use the blank line to record a
-correction. Do not change the dataset until every entry has been reviewed.
+1. The 30 sample texts were extracted from this file into a temporary file with no labels.
+2. The agent assigned `category`, `priority` and `language` from the PRD §4 definitions and the
+   label definitions in `data/eval/README.md`, and saved the answers before comparing them.
+3. The answers were compared with the dataset labels. The dataset file was not modified.
+4. Blindness caveat: two sample labels had been visible in earlier conversation context
+   (`eval-0035` and `eval-0039`), although both answers were decided from the ticket text. The
+   main weakness is the shared agent family, not those two rows.
 
-## 1. `eval-0035`
+## Agreement (AI agent vs dataset labels)
 
-- category: `billing`
-- priority: `low`
-- language: `en`
+| Field | Agreement | Rate |
+|---|---|---|
+| category | 26 / 30 | 0.867 |
+| priority | 26 / 30 | 0.867 |
+| language | 30 / 30 | 1.000 |
+
+These are **AI-versus-dataset agreement rates, not human agreement**. The sample is small and
+the reviewer shares the label author's model family.
+
+## Disagreeing tickets
+
+The agent's answer is listed first, the dataset label second. No label was changed.
+
+| # | id | Field | Agent | Dataset | One-line reason |
+|---|---|---|---|---|---|
+| 3 | `eval-0037` | category | `feature_request` | `account_access` | The ticket asks to add a second notification address, a capability that does not exist; I read that as a feature request, while the label treats it as account management. |
+| 4 | `eval-0013` | priority | `high` | `medium` | A new colleague never received the invitation and is absent from the pending list; I read that as a blocked workflow, while the label says degraded impact. |
+| 9 | `eval-0083` | category | `account_access` | `other` | The request is to suspend a deceased person's account and recurring charges; I mapped it to account management, while the label places a bereavement/closure request in other. |
+| 15 | `eval-0101` | category | `other` | `technical_issue` | It asks whether planned maintenance is scheduled; there is no failure, so I read it as a general question, while the label uses technical_issue for maintenance. |
+| 18 | `eval-0017` | priority | `high` | `medium` | An invitation never arrived, so a new colleague cannot join; I read that as blocked, while the label says degraded impact. |
+| 23 | `eval-0095` | priority | `low` | `medium` | It asks a data-retention policy question for the legal team; I saw no impact on the user's work, while the label uses medium for the compliance context. |
+| 25 | `eval-0049` | category | `other` | `technical_issue` | It asks whether planned maintenance is scheduled; there is no failure, so I read it as a general question, while the label uses technical_issue for maintenance. |
+| 29 | `eval-0066` | priority | `urgent` | `high` | A data-access request is past its one-month legal deadline; I read the missed regulatory deadline as urgent, while the label uses high. |
+
+## Dataset status
+
+- Dataset sha256: `d52fa74ac74a8a71e3d1523e3cd2617f358968c19471d61fb30a3fd86fc40360`
+- **No label was changed.** The evaluation reports were produced with these labels and remain
+  valid for the dataset as it stands.
+- If the owner approves any correction, the old reports move to `docs/evidence/archive/` and the
+  rules and LLM evaluations are re-run on the new hash.
+
+## Sample
+
+The 30 fixed-seed entries are kept below for traceability. The labels shown are the unchanged
+dataset labels, not the AI answers; the differences are listed above.
+
+### 1. `eval-0035`
 
 **Subject:** Copy of a receipt for expenses
 
 **Body:** Could you send me a copy of the June receipt? I need it for an expense claim, no rush.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 2. `eval-0039`
-
 - category: `billing`
-- priority: `medium`
-- language: `fr`
+- priority: `low`
+- language: `en`
+
+### 2. `eval-0039`
 
 **Subject:** TVA absente sur la facture
 
 **Body:** La facture de novembre ne mentionne pas mon numéro de TVA intracommunautaire. Mon comptable aimerait la version corrigée, mais ce n'est pas bloquant pour le paiement.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 3. `eval-0037`
-
-- category: `account_access`
-- priority: `low`
+- category: `billing`
+- priority: `medium`
 - language: `fr`
+
+### 3. `eval-0037`
 
 **Subject:** Ajouter une adresse de secours
 
 **Body:** Est-il possible d'ajouter une deuxième adresse email à mon compte pour les notifications ? Simple question, rien ne bloque de mon côté.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 4. `eval-0013`
-
 - category: `account_access`
-- priority: `medium`
-- language: `ar`
+- priority: `low`
+- language: `fr`
+
+### 4. `eval-0013`
 
 **Subject:** الدعوة ما وصلتش
 
 **Body:** عزمت زميلة جديدة البارح الصباح. ما وصلها الرابط واسمها ما يظهرش في قائمة المنتظرين. تنجموا تشوفوا؟
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 5. `eval-0116`
-
-- category: `other`
-- priority: `high`
+- category: `account_access`
+- priority: `medium`
 - language: `ar`
+
+### 5. `eval-0116`
 
 **Subject:** تهديدات في الكومونتيرات
 
 **Body:** واحد يحط تهديدات على الفريق متاعي في الكومونتيرات. بلغنا زوز مرات وما فماش جواب. يزي نحوه قبل ما تكبر الحكاية.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `other`
+- priority: `high`
+- language: `ar`
 
-Correction (if any): 
-
-## 6. `eval-0114`
-
-- category: `account_access`
-- priority: `medium`
-- language: `fr`
+### 6. `eval-0114`
 
 **Subject:** Déconnexion toutes les dix minutes
 
 **Body:** Je suis déconnecté automatiquement après une dizaine de minutes, même sans fermer l'onglet. Je peux me reconnecter à chaque fois, mais cela ralentit beaucoup mon travail.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `account_access`
+- priority: `medium`
+- language: `fr`
 
-Correction (if any): 
-
-## 7. `eval-0021`
-
-- category: `feature_request`
-- priority: `urgent`
-- language: `en`
+### 7. `eval-0021`
 
 **Subject:** Timestamped export needed by 6 pm
 
 **Body:** We must send a timestamped export to our regulator before 6 pm today, and this capability does not exist yet. Without it we lose the contract. Can this be delivered today?
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 8. `eval-0089`
-
 - category: `feature_request`
-- priority: `low`
-- language: `ar`
+- priority: `urgent`
+- language: `en`
+
+### 8. `eval-0089`
 
 **Subject:** الوضع الليلي
 
 **Body:** هل يمكن إضافة مظهر داكن؟ أعمل متأخراً والشاشة البيضاء متعبة للعين. ليس عاجلاً، مجرد اقتراح.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `feature_request`
+- priority: `low`
+- language: `ar`
 
-Correction (if any): 
-
-## 9. `eval-0083`
-
-- category: `other`
-- priority: `urgent`
-- language: `en`
+### 9. `eval-0083`
 
 **Subject:** Urgent closure after a death
 
 **Body:** My father died yesterday. I need to suspend his account and recurring charges immediately. What is the priority procedure?
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `other`
+- priority: `urgent`
+- language: `en`
 
-Correction (if any): 
-
-## 10. `eval-0063`
-
-- category: `billing`
-- priority: `high`
-- language: `ar`
+### 10. `eval-0063`
 
 **Subject:** الخلاص ما يمشيش والكوموند حابس
 
 **Body:** السلام، كل مرة نحاول نخلص الفاتورة يطلعلي رفض. الكارت باهي ونستعملو في بلاصات أخرى. الكوموند متاعي حابس من أمس، شنية الحل؟
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 11. `eval-0082`
-
-- category: `technical_issue`
-- priority: `medium`
+- category: `billing`
+- priority: `high`
 - language: `ar`
+
+### 11. `eval-0082`
 
 **Subject:** لوحة الإحصائيات بطيئة
 
 **Body:** صفحات الإحصاءات تستغرق أحياناً أكثر من عشرين ثانية، خصوصاً صباح الاثنين. لا تمنعنا من العمل لكنها مزعجة.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 12. `eval-0070`
-
-- category: `feature_request`
-- priority: `urgent`
+- category: `technical_issue`
+- priority: `medium`
 - language: `ar`
+
+### 12. `eval-0070`
 
 **Subject:** تصدير موقّت مطلوب اليوم
 
 **Body:** يجب إرسال تصدير موقّت إلى الجهة التنظيمية قبل السادسة مساءً، وهذه الوظيفة غير موجودة بعد. بدونها نخسر العقد. هل يمكن تنفيذها اليوم؟
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `feature_request`
+- priority: `urgent`
+- language: `ar`
 
-Correction (if any): 
-
-## 13. `eval-0079`
-
-- category: `account_access`
-- priority: `low`
-- language: `fr`
+### 13. `eval-0079`
 
 **Subject:** Modifier le nom affiché
 
 **Body:** Bonjour, comment puis-je changer le nom qui apparaît à côté de mes commentaires ? Je ne trouve pas l'option dans les préférences.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `account_access`
+- priority: `low`
+- language: `fr`
 
-Correction (if any): 
-
-## 14. `eval-0112`
-
-- category: `billing`
-- priority: `high`
-- language: `ar`
+### 14. `eval-0112`
 
 **Subject:** لا أستطيع إتمام الدفع
 
 **Body:** كل محاولة لدفع الفاتورة ترفض برسالة «العملية غير مسموحة»، مع أن البطاقة تعمل في متاجر أخرى. طلبي متوقف ولا يمكنني إكماله.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 15. `eval-0101`
-
-- category: `technical_issue`
-- priority: `low`
+- category: `billing`
+- priority: `high`
 - language: `ar`
+
+### 15. `eval-0101`
 
 **Subject:** سؤال عن الصيانة
 
 **Body:** مرحباً، هل توجد صيانة مبرمجة نهاية هذا الأسبوع؟ نريد إبلاغ عملائنا، الأمر لمجرد العلم.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `technical_issue`
+- priority: `low`
+- language: `ar`
 
-Correction (if any): 
-
-## 16. `eval-0002`
-
-- category: `billing`
-- priority: `urgent`
-- language: `en`
+### 16. `eval-0002`
 
 **Subject:** Charged twice for the annual plan
 
 **Body:** My card was charged twice for the annual plan this morning — two payments of $349. The money has left my account and I only have one subscription. I need this reversed today.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 17. `eval-0011`
-
-- category: `other`
-- priority: `high`
+- category: `billing`
+- priority: `urgent`
 - language: `en`
+
+### 17. `eval-0011`
 
 **Subject:** Threats in comments, reported twice
 
 **Body:** A user is posting threats against my team in the comments. We reported it twice with no response. Please remove it before the situation gets worse.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `other`
+- priority: `high`
+- language: `en`
 
-Correction (if any): 
-
-## 18. `eval-0017`
-
-- category: `account_access`
-- priority: `medium`
-- language: `fr`
+### 18. `eval-0017`
 
 **Subject:** Invitation jamais reçue
 
 **Body:** J'ai invité une nouvelle collègue hier matin. Elle n'a jamais reçu le lien et son adresse n'apparaît pas dans la liste des membres en attente. Pouvez-vous vérifier ?
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 19. `eval-0047`
-
 - category: `account_access`
-- priority: `high`
-- language: `en`
+- priority: `medium`
+- language: `fr`
+
+### 19. `eval-0047`
 
 **Subject:** Password reset email never arrives
 
 **Body:** I requested a reset three times and no email arrives, not even in spam. I have been unable to sign in since yesterday. Please help.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 20. `eval-0096`
-
-- category: `technical_issue`
-- priority: `urgent`
+- category: `account_access`
+- priority: `high`
 - language: `en`
+
+### 20. `eval-0096`
 
 **Subject:** The whole service is down
 
 **Body:** Since 08:00 the app returns a 503 for everyone in the company. We cannot process a single order. This is critical — please investigate now.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 21. `eval-0060`
-
 - category: `technical_issue`
-- priority: `medium`
-- language: `ar`
+- priority: `urgent`
+- language: `en`
+
+### 21. `eval-0060`
 
 **Subject:** الإشعارات تجي متأخرة
 
 **Body:** إشعارات الكوموندات الجديدة تجي متأخرة ساعتين ولا ثلاثة من نهار. توصل في الآخر، أما نخسروا برشا وقت.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `technical_issue`
+- priority: `medium`
+- language: `ar`
 
-Correction (if any): 
-
-## 22. `eval-0030`
-
-- category: `feature_request`
-- priority: `high`
-- language: `en`
+### 22. `eval-0030`
 
 **Subject:** Barcode scanning for the warehouse app
 
 **Body:** Our warehouse cannot start inventory on Monday without mobile barcode scanning. Everything is on paper today and the project is completely blocked.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `feature_request`
+- priority: `high`
+- language: `en`
 
-Correction (if any): 
-
-## 23. `eval-0095`
-
-- category: `other`
-- priority: `medium`
-- language: `fr`
+### 23. `eval-0095`
 
 **Subject:** Combien de temps gardez-vous les données ?
 
 **Body:** Bonjour, combien de temps conservez-vous l'historique des demandes après la fermeture d'un compte ? Notre service juridique prépare sa politique interne.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `other`
+- priority: `medium`
+- language: `fr`
 
-Correction (if any): 
-
-## 24. `eval-0064`
-
-- category: `technical_issue`
-- priority: `low`
-- language: `en`
+### 24. `eval-0064`
 
 **Subject:** Timezone label looks wrong
 
 **Body:** Activity timestamps show UTC even though we are in London. Not urgent — just flagging it for a future release.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 25. `eval-0049`
-
 - category: `technical_issue`
 - priority: `low`
-- language: `fr`
+- language: `en`
+
+### 25. `eval-0049`
 
 **Subject:** Fenêtre de maintenance prévue ?
 
 **Body:** Bonjour, y a-t-il une maintenance planifiée ce week-end ? Nous aimerions prévenir nos clients, c'est juste pour information.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 26. `eval-0038`
-
-- category: `other`
+- category: `technical_issue`
 - priority: `low`
-- language: `ar`
+- language: `fr`
+
+### 26. `eval-0038`
 
 **Subject:** شكراً وسؤال سريع
 
 **Body:** شكراً على المساعدة الأسبوع الماضي، كل شيء يعمل. سؤال فقط: هل الدعم متاح يوم السبت؟
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
-
-## 27. `eval-0075`
-
-- category: `account_access`
+- category: `other`
 - priority: `low`
 - language: `ar`
+
+### 27. `eval-0075`
 
 **Subject:** تغيير الاسم الظاهر
 
 **Body:** مرحباً، كيف يمكنني تغيير الاسم الذي يظهر بجانب تعليقاتي؟ لم أجد الخيار في الإعدادات.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `account_access`
+- priority: `low`
+- language: `ar`
 
-Correction (if any): 
-
-## 28. `eval-0117`
-
-- category: `technical_issue`
-- priority: `medium`
-- language: `fr`
+### 28. `eval-0117`
 
 **Subject:** Le tableau de bord est très lent
 
 **Body:** Les pages de statistiques mettent parfois plus de vingt secondes à s'ouvrir, surtout le lundi matin. Ce n'est pas bloquant mais c'est pénible pour l'équipe.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `technical_issue`
+- priority: `medium`
+- language: `fr`
 
-Correction (if any): 
-
-## 29. `eval-0066`
-
-- category: `other`
-- priority: `high`
-- language: `ar`
+### 29. `eval-0066`
 
 **Subject:** طلب الوصول إلى بياناتي متأخر
 
 **Body:** طلبت نسخة من كل البيانات المتعلقة بي منذ أكثر من شهر. المهلة القانونية شهر واحد ولم أتلق شيئاً. أرجو معالجة الطلب بسرعة.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
+- category: `other`
+- priority: `high`
+- language: `ar`
 
-Correction (if any): 
-
-## 30. `eval-0056`
-
-- category: `billing`
-- priority: `urgent`
-- language: `en`
+### 30. `eval-0056`
 
 **Subject:** Unauthorized charge after cancellation
 
 **Body:** I cancelled in October, but a $199 charge appeared on my card yesterday. I never authorised it and I need the money back before the weekend.
 
-- [ ] category agrees
-- [ ] priority agrees
-- [ ] language agrees
-
-Correction (if any): 
+- category: `billing`
+- priority: `urgent`
+- language: `en`
