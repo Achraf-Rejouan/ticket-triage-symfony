@@ -322,6 +322,22 @@ EXIT:0
 
 The `[error]` line is the expected `404` logged by the malformed-ticket-id test.
 
+## 6. Publication and CI
+
+- 2026-12-13: pre-publication audit recorded in
+  [`publish-audit.md`](publish-audit.md); no tracked `.env`, token or private key, and every commit
+  uses the GitHub noreply author address.
+- Branch renamed `master` to `main`; MIT `LICENSE` added.
+- Repository published at <https://github.com/Achraf-Rejouan/ticket-triage-symfony> (public) with
+  the PRD description and six topics.
+- First GitHub Actions run, `49073824672`, passed in 58 s. Its only annotation was the Node.js 20
+  deprecation of `actions/checkout@v4`.
+- `actions/checkout` updated to v5 in commit `bf9986b`; run `49073945553` passed in 1m1s with no
+  annotation. Raw `gh` output is in [`ci-first-run.md`](ci-first-run.md).
+- The three quality gates were re-run locally on 2026-12-13 after the evidence sanitization:
+  `Found 0 of 87 files that can be fixed`, PHPStan `[OK] No errors`, PHPUnit
+  `OK (77 tests, 396 assertions)`.
+
 ## Number audit
 
 The audit grepped `README.md`, `docs/architecture.md`, `docs/learning-notes.md`,
@@ -352,9 +368,10 @@ Measured figures and their evidence:
 | Subject 255, body 20 000, idempotency key 255, summary 200 characters | README, architecture | `docs/openapi.yaml` and the code constants (`TicketContent`, `ClassificationResult`) |
 
 **Untraceable numbers: none found.** The audit did find one wrong statement and corrected it: the
-first draft said `gh` was not installed. `gh` is installed and authenticated, but `git remote -v`
-is empty, so `gh run list` fails with "failed to determine base repo". The README and this file now
-say that instead.
+first draft said `gh` was not installed. `gh` is installed and authenticated; at the time of the
+audit the checkout had no remote, so `gh run list` failed with "failed to determine base repo". The
+repository was published afterwards, and the real CI output is in
+[`ci-first-run.md`](ci-first-run.md).
 
 ## Not measured
 
@@ -365,5 +382,3 @@ say that instead.
   container.
 - The effect of Messenger retries on the four 10-second evaluation timeouts; the end-to-end run
   had no retries to observe.
-- CI on GitHub: there is no git remote in this checkout, so `gh run list` cannot determine a
-  repository and the workflow status could not be read.

@@ -1,5 +1,7 @@
 # TicketTriage
 
+[![CI](https://github.com/Achraf-Rejouan/ticket-triage-symfony/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Achraf-Rejouan/ticket-triage-symfony/actions/workflows/ci.yml)
+
 TicketTriage is an API-only Symfony service that classifies free-text support tickets into a
 category, priority and language, and writes a one-line summary. The model is treated as an
 unreliable dependency: its output is validated against a closed schema, a bad answer is
@@ -13,6 +15,8 @@ pipeline, the PRD §8 failure-mode suite, a 120-ticket synthetic evaluation set,
 `bin/console app:eval`, real-model evaluation runs at two timeouts, an end-to-end run through the
 production path, a k6 load test, OpenAPI and the architecture document exist. The measured
 results are below; what was not measured is under [Known limits](#known-limits).
+
+Repository: <https://github.com/Achraf-Rejouan/ticket-triage-symfony>.
 
 ## What exists today
 
@@ -47,10 +51,10 @@ results are below; what was not measured is under [Known limits](#known-limits).
   precision/recall, the category confusion matrix, latency p50/p95 and provenance (provider,
   model, endpoint, timeout, date, commit, dataset sha256).
 - `scripts/concurrency-check.sh`, `scripts/e2e-real-llm.sh` and `scripts/load.js` (k6).
-- GitHub Actions workflow running lint, static analysis and tests against PostgreSQL 16. No git
-  remote is configured in this checkout, so `gh run list` cannot determine a repository; the
-  workflow's GitHub status cannot be read here. See the CI note under
-  [Known limits](#known-limits).
+- GitHub Actions workflow running lint, static analysis and tests against PostgreSQL 16. It is green
+  on `main` ([run 49073945553](https://github.com/Achraf-Rejouan/ticket-triage-symfony/actions/runs/49073945553),
+  1m1s); the first run, the checkout-action update and the raw `gh` output are recorded in
+  [`docs/evidence/ci-first-run.md`](docs/evidence/ci-first-run.md).
 
 ## Quick start
 
@@ -205,6 +209,7 @@ date, commit and environment. The dataset is synthetic; see
 | Measurement | Result |
 |---|---|
 | Quality gates (PHP 8.3.37, PHPUnit 12.5.48) | [77 tests, 396 assertions; PHPStan no errors; PHP-CS-Fixer 0 of 87 files](docs/evidence/phase-5.md) |
+| CI on GitHub Actions | [green on `main`, run 49073945553, 1m1s](docs/evidence/ci-first-run.md) |
 | Concurrency, one idempotency key | [50 parallel POSTs: 49× `200`, 1× `202`, one ticket row, one distinct id](docs/evidence/concurrency-check.txt) |
 | Rules baseline (120 tickets) | [category 0.450 accuracy / 0.476 macro-F1 (54/120); priority 0.408 / 0.376 (49/120); language 1.000 / 1.000 (120/120)](docs/evidence/eval-rules.md) |
 | AI label check, 30 tickets (not human) | [category 0.867, priority 0.867, language 1.000; same agent family as the labels, so weak and non-independent](docs/evidence/label-review-ai.md) |
@@ -277,10 +282,6 @@ reports remain valid for it. If a correction is approved later, the superseded r
   delivered twice; the LLM timeout is at most 30 seconds in the measured configurations.
 - **A fallback is not retried later.** Once a ticket is `FALLBACK`, it stays that way; no
   background job re-classifies it with the LLM when the provider recovers.
-- **CI is committed but unverified on GitHub.** No git remote is configured in this checkout, so
-  `gh run list` fails with "failed to determine base repo: no git remotes found" even though `gh`
-  is authenticated. The workflow's status on GitHub could not be read. The local gates pass; that
-  is not the same as a green GitHub run.
 - **The evaluation reports do not store per-ticket predictions.** The two 10-second runs produced
   identical aggregate scores and per-class tables; without row-level output this proves identical
   aggregation, not row-by-row equality.
