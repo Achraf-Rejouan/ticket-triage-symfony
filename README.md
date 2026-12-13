@@ -306,3 +306,7 @@ reports remain valid for it. If a correction is approved later, the superseded r
 - [`docs/learning-notes.md`](docs/learning-notes.md): Symfony, Doctrine and Messenger constructs
 - [`docs/backlog.md`](docs/backlog.md): ideas that are deliberately out of scope
 - [`docs/evidence/`](docs/evidence/): raw command output backing every figure
+
+## License
+
+MIT, copyright 2026 Achraf Rejouan. See [`LICENSE`](LICENSE).
